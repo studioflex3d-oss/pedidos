@@ -742,6 +742,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
 .sw.on{border-color:#fff;box-shadow:0 0 0 2px #ffd23a}
 .sw.lk{cursor:not-allowed}
 .sw.lk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;background:rgba(0,0,0,.6);border-radius:8px}
+.dd-hide{display:none!important}
 /* ampliar foto */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 40px rgba(43,255,107,.3)}
@@ -1011,6 +1012,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
     </div>
     <div class="fr"><span id="frText"></span><div class="bar"><i id="frBar"></i></div></div>
     <div class="fields">
+      <div class="full" id="dadosRes" hidden></div>
       <div class="full"><label for="fName" id="lName">Nome completo *</label><input class="fld" id="fName" autocomplete="name" placeholder="Nome e sobrenome"></div>
       <div class="full"><label id="lDoc">Documento *</label>
         <div class="pag" id="fDocTipo" role="radiogroup" aria-labelledby="lDoc">
@@ -1871,7 +1873,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const a = $('#acct'); if (!a) return;
     if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid, lv.cor)}</span>`; a.title = R.me.nome + ' · ' + lv.nome; }
     else { a.className = 'acct off'; a.style.removeProperty('--lc'); a.innerHTML = `<span class="avs">${spr('visitante')}</span>`; a.title = 'Entrar'; }
-    nudge();
+    nudge(); aplicaResumo();
   }
   function nudge() {
     const n = $('#acctNudge'); if (!n) return;
@@ -1892,7 +1894,13 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast('Não foi possível entrar. Tente de novo.');
     });
   }
-  function logout() { if (window.SFauth) window.SFauth.signOut(); }
+  function limpaDados() {
+    ['name', 'cpf', 'cep', 'rua', 'numero', 'bairro', 'cidade', 'uf', 'ref', 'pag', 'envio'].forEach(k => { F[k] = ''; });
+    CAMPOS.forEach(([id]) => { const el = $('#' + id); if (el) el.value = ''; });
+    $$('input[name=pag],input[name=envio]').forEach(r => r.checked = false);
+    R.dd = false; R.editD = false; save(); refresh();
+  }
+  function logout() { if (window.SFauth) { limpaDados(); window.SFauth.signOut(); } }
 
   /* dados do cliente */
   function prefill() {
@@ -1901,7 +1909,21 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     [['fName', 'name', d.name || (R.me && R.me.nome)], ['fCpf', 'cpf', d.cpf], ['fCep', 'cep', d.cep], ['fRua', 'rua', d.rua], ['fNumero', 'numero', d.numero], ['fBairro', 'bairro', d.bairro], ['fCidade', 'cidade', d.cidade], ['fUf', 'uf', d.uf], ['fRef', 'ref', d.ref]].forEach(([id, k, v]) => {
       if (v && !(F[k] || '').trim()) { F[k] = v; const el = $('#' + id); if (el) el.value = v; ch = true; }
     });
+    if (d.pag && !F.pag) { F.pag = d.pag; $$('input[name=pag]').forEach(r => r.checked = F.pag === r.value); ch = true; }
+    if (d.envio && !F.envio) { F.envio = d.envio; $$('input[name=envio]').forEach(r => r.checked = F.envio === r.value); ch = true; }
     if (ch) { save(); refresh(); }
+    R.dd = !!(R.prof && dadosOk()); R.editD = false; aplicaResumo();
+  }
+  const DD = ['fName', 'fCpf', 'fCep', 'fRua', 'fNumero', 'fBairro', 'fCidade', 'fUf', 'fRef'];
+  const dadosOk = () => !faltando().some(x => DD.includes(x.id));
+  function aplicaResumo() {
+    const box = $('#dadosRes'); if (!box) return;
+    const ok = dadosOk(), on = !!R.me && R.dd && ok && !R.editD;
+    DD.map(id => $('#' + id)).concat([$('#fDocTipo')]).forEach(el => { const w = el && el.closest('.fields > div'); if (w) w.classList.toggle('dd-hide', on); });
+    if (!R.me || !R.dd || !ok) { box.hidden = true; return; }
+    const doc = (F.cpf || '').replace(/\D/g, ''), mk = doc ? '•••' + doc.slice(-2) : '';
+    box.hidden = false;
+    box.innerHTML = `<div class="acctn ok" style="margin:0"><b>Seus dados salvos</b><br>${esc(F.name)} · ${esc(F.doc)} ${mk}<br>${esc(F.rua)}, ${esc(F.numero)} · ${esc(F.bairro)} · ${esc(F.cidade)}/${esc(F.uf)} · CEP ${esc(F.cep)}<br><button type="button" class="rvbtn s g" style="margin-top:8px" data-sf="ddedit">${R.editD ? 'Pronto' : 'Alterar meus dados'}</button></div>`;
   }
   function loadMe() {
     const db = window.SFdb, uid = R.me.uid;
@@ -1934,9 +1956,9 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const t = totals(), total = Math.round((t.total + taxaAtual()) * 100) / 100, uid = R.me.uid;
     const ped = { ts: Date.now(), total, itens: t.count + (hasCustom() ? 1 : 0), resumo, status: 'enviado' };
     const id = window.SFdb.ref('clientes/' + uid + '/pedidos').push().key;
-    const perfil = { nome: (F.name || '').trim() || R.me.nome || '', email: R.me.email || '', foto: R.me.foto || '', atualizado: Date.now(), dados: { name: (F.name || '').trim(), doc: F.doc || 'CPF', cpf: (F.cpf || '').trim(), cep: (F.cep || '').trim(), rua: (F.rua || '').trim(), numero: (F.numero || '').trim(), bairro: (F.bairro || '').trim(), cidade: (F.cidade || '').trim(), uf: F.uf || '', ref: (F.ref || '').trim() } };
+    const perfil = { nome: (F.name || '').trim() || R.me.nome || '', email: R.me.email || '', foto: R.me.foto || '', atualizado: Date.now(), dados: { name: (F.name || '').trim(), doc: F.doc || 'CPF', cpf: (F.cpf || '').trim(), cep: (F.cep || '').trim(), rua: (F.rua || '').trim(), numero: (F.numero || '').trim(), bairro: (F.bairro || '').trim(), cidade: (F.cidade || '').trim(), uf: F.uf || '', ref: (F.ref || '').trim(), pag: F.pag || '', envio: F.envio || '' } };
     const up = {}; up['clientes/' + uid + '/perfil'] = perfil; up['clientes/' + uid + '/pedidos/' + id] = ped;
-    window.SFdb.ref().update(up).then(() => { R.peds.unshift(Object.assign({ id }, ped)); R.prof = perfil; hdr(); rerender(); }).catch(() => { });
+    window.SFdb.ref().update(up).then(() => { R.peds.unshift(Object.assign({ id }, ped)); R.prof = perfil; R.dd = dadosOk(); hdr(); rerender(); }).catch(() => { });
   }
   $('#wa').addEventListener('click', salvaPedido);
   $('#copy').addEventListener('click', salvaPedido);
@@ -2073,6 +2095,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     if (a === 'login') login(); else if (a === 'logout') logout();
     else if (a === 'rate') { R.rate = +t.dataset.n; $$('#rvStars button').forEach(b => b.classList.toggle('on', +b.dataset.n <= R.rate)); }
     else if (a === 'avg' || a === 'avp' || a === 'ave' || a === 'avc' || a === 'ava') avPick(a, t.dataset.i); else if (a === 'avsave') avSave();
+    else if (a === 'ddedit') { if (R.editD && !dadosOk()) { toast('Preencha todos os campos'); return; } R.editD = !R.editD; aplicaResumo(); }
     else if (a === 'send') enviaRev(); else if (a === 'delme') apagaMe(); else if (a === 'csv') csv();
     else if (a === 'apv' || a === 'unp' || a === 'rdel') admAct(a, t.dataset.k);
   });
