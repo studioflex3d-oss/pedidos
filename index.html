@@ -1051,7 +1051,7 @@ const CHAV_TIPO = 'Chaveiro personalizado';
 function taxaOrc(t) { return t === 'Chaveiro personalizado' ? 10 : 15; }
 function taxaAtual() { return hasCustom() ? taxaOrc(F.custom.tipo) : 0; }
 // 'ate': vale "até N un" (faixas de 1 até N); 'acima': vale "a partir de N un"
-const PRECO_CHAV = { 'Com argola': { modo: 'ate', t: [[50, 6.50], [100, 6.00], [150, 5.50]] }, 'Sem argola': { modo: 'acima', t: [[50, 6.00], [100, 5.50], [150, 5.00]] } };
+const PRECO_CHAV = { 'Com argola': { modo: 'acima', t: [[50, 6.50], [100, 6.00], [150, 5.50]] }, 'Sem argola': { modo: 'acima', t: [[50, 6.00], [100, 5.50], [150, 5.00]] } };
 function faixaChav() { // índice da faixa ativa ou -1
   const c = PRECO_CHAV[F.custom.argola]; if (F.custom.tipo !== CHAV_TIPO || !c) return -1;
   if (c.modo === 'ate') return c.t.findIndex(([m]) => F.custom.qtd <= m);
