@@ -1613,10 +1613,10 @@ function pixSVG(nome, esc, over) {
 }
 const FASES = [
   { slug: 'kpop', n: 1, nome: 'Produtos <span class="roxo">K-POP</span>', txt: 'Holders, mascotes, bonecos 3D e chaveiros para fãs de verdade. Com atacado automático e promoção de fim de ano.', ico: 'star', ok: true, cls: 'k', over: { X: '#b98bff', w: '#efe3ff' } },
-  { slug: 'personagens', n: 2, nome: 'Personagens', txt: 'Link, Homem-Aranha, Coyote e mais: figuras colecionáveis impressas em 3D, com 10% OFF.', ico: 'heart', ok: true, cls: 'p', href: '#/personagens', go: 'Ver figuras ▶' },
-  { slug: 'chaveiros', n: 3, nome: 'Chaveiros diversos', txt: 'Gato articulado, chapéu do Luffy e mais: chaveiros para levar o seu universo na mochila ou na chave. Com 10% OFF.', ico: 'coin', ok: true, cls: 'c', href: '#/chaveiros', go: 'Ver chaveiros ▶' },
-  { slug: 'suportes', n: 4, nome: 'Suportes de controle e games', txt: 'Suportes de controle com temas de games para deixar o setup organizado e com estilo. Com 10% OFF.', ico: 'pad', ok: true, cls: 'a', href: '#/suportes', go: 'Ver suportes ▶', over: { X: '#9fb6c4' } },
-  { slug: 'personalizados', n: 5, nome: 'Personalizados', txt: 'Chaveiro, troféu ou a ideia que só você tem. Conte o que precisa e peça um orçamento.', ico: 'wrench', ok: true, cls: 'm', href: '#/personalizados', go: 'Criar ▶' }
+  { slug: 'personagens', n: 2, nome: 'Personagens', txt: 'Link, Homem-Aranha, Coyote e mais: figuras colecionáveis impressas em 3D, com 10% OFF.', ico: 'heart', ok: true, cls: 'p', href: '#/personagens', go: 'Ver produtos ▶' },
+  { slug: 'chaveiros', n: 3, nome: 'Chaveiros diversos', txt: 'Gato articulado, chapéu do Luffy e mais: chaveiros para levar o seu universo na mochila ou na chave. Com 10% OFF.', ico: 'coin', ok: true, cls: 'c', href: '#/chaveiros', go: 'Ver produtos ▶' },
+  { slug: 'suportes', n: 4, nome: 'Suportes de controle e games', txt: 'Suportes de controle com temas de games para deixar o setup organizado e com estilo. Com 10% OFF.', ico: 'pad', ok: true, cls: 'a', href: '#/suportes', go: 'Ver produtos ▶', over: { X: '#9fb6c4' } },
+  { slug: 'personalizados', n: 5, nome: 'Personalizados', txt: 'Chaveiro, troféu ou a ideia que só você tem. Conte o que precisa e peça um orçamento.', ico: 'wrench', ok: true, cls: 'm', href: '#/personalizados', go: 'Faça seu orçamento ▶' }
 ];
 const SECRETA = { slug: 'secreta', n: '???', nome: 'Fase secreta', txt: 'Você achou o segredo! Esta fase ainda está sendo impressa.', ico: 'potion' };
 $('#stages').innerHTML = FASES.map((f, i) => `<a class="stage ${f.cls} ${f.ok ? 'on' : 'lock'}" style="--i:${i}" href="${f.href || (f.ok ? '#/kpop' : '#/fase/' + f.slug)}">
@@ -1624,7 +1624,7 @@ $('#stages').innerHTML = FASES.map((f, i) => `<a class="stage ${f.cls} ${f.ok ? 
   <div class="st-top pix"><span class="fase">Fase ${f.n}</span>${f.ok ? '' : '<span class="status bl">🔒 Em breve</span>'}</div>
   <div class="st-ico">${pixSVG(f.ico, { pad: 9, wrench: 7 }[f.ico] || 11, f.over)}</div>
   <h3>${f.nome}</h3><p>${f.txt}</p>
-  <div class="st-go pix">${f.ok ? 'Ver produtos ▶' : 'Ver status ▶'}</div></a>`).join('');
+  <div class="st-go pix">${f.go || (f.ok ? 'Ver produtos ▶' : 'Ver status ▶')}</div></a>`).join('');
 // inclinação 3D ao passar o mouse (só em telas com mouse)
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.stage').forEach(c => {
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 9 + 'deg'); });
@@ -1994,8 +1994,8 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
   const ab = document.createElement('a'); ab.className = 'acct off'; ab.id = 'acct'; ab.href = '#/conta'; ab.title = 'Minha conta'; ab.setAttribute('aria-label', 'Minha conta'); top.appendChild(ab);
   function hdr() {
     const a = $('#acct'); if (!a) return;
-    if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid, lv.cor)}</span><em class="acl">PERFIL</em>`; a.title = R.me.nome + ' · ' + lv.nome; }
-    else { a.className = 'acct off'; a.style.removeProperty('--lc'); a.innerHTML = `<span class="avs">${spr('visitante')}</span><em class="acl">PERFIL</em>`; a.title = 'Entrar'; }
+    if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid, lv.cor)}</span>`; a.title = R.me.nome + ' · ' + lv.nome; }
+    else { a.className = 'acct off'; a.style.removeProperty('--lc'); a.innerHTML = `<span class="avs">${spr('visitante')}</span>`; a.title = 'Entrar'; }
     nudge(); aplicaResumo();
   }
   function nudge() {
