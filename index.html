@@ -743,6 +743,8 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
 .sw.lk{cursor:not-allowed}
 .sw.lk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;background:rgba(0,0,0,.6);border-radius:8px}
 .dd-hide{display:none!important}
+.fnm{color:#9aa7a0;font-size:13px;font-weight:600}.fnm::before{content:"· "}
+.cnt{display:block;text-align:right;font-size:12px;color:#8a948e;margin-top:4px}
 /* ampliar foto */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 40px rgba(43,255,107,.3)}
@@ -1832,6 +1834,10 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
   const cur = () => document.body.dataset.view;
   const okUrl = u => /^https:\/\//.test(u || '') ? u : '';
   const dt = ts => ts ? new Date(ts).toLocaleDateString('pt-BR') : '';
+  const fn = n => String(n || 'Cliente').trim().split(/\s+/)[0] || 'Cliente';
+  const nickOk = n => /^[\p{L}\p{N}_.\-]{3,20}$/u.test(n);
+  const nickOf = () => R.me ? ((R.avAll[R.me.uid] || {}).nick || '') : '';
+  const who = (nick, nome) => nick ? `<b>${esc(nick)}</b><span class="fnm">${esc(fn(nome))}</span>` : `<b>${esc(fn(nome))}</b>`;
   const mask = n => { const p = String(n || 'Cliente').trim().split(/\s+/).filter(Boolean); return p.length > 1 ? p[0] + ' ' + p[p.length - 1][0].toUpperCase() + '.' : (p[0] || 'Cliente'); };
   /* avatar do cliente (pixel art, libera itens por nível) */
   const SKIN = ['#ffe0cc', '#ffd7b0', '#f1c27d', '#c68642', '#8d5524'];
@@ -1997,20 +2003,30 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       const lv = nivel(nPed()), st = R.mine ? (R.mine.aprovado === true ? '<p class="nt">✔ Sua avaliação está publicada. Se editar, ela volta para aprovação.</p>' : '<p class="nt">⏳ Sua avaliação foi enviada e aguarda a aprovação da equipe.</p>') : '';
       f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, lv.cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(lv.nome, lv.cor)}</div></div>
         <div class="stp" id="rvStars" role="radiogroup" aria-label="Nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-sf="rate" data-n="${n}" class="${n <= R.rate ? 'on' : ''}" aria-label="${n} estrelas">★</button>`).join('')}</div>
-        <textarea id="rvTxt" maxlength="500" placeholder="Conte como foi sua experiência com o pedido, o atendimento e a peça.">${esc(R.draft || '')}</textarea>
-        <p class="nt">Ao publicar, aparecem para todos: seu nome (primeiro nome e inicial), sua foto do Google e seu nível.</p>${st}
+        <label for="rvNick" class="nt" style="display:block;margin-top:12px">Seu nick (como você quer aparecer)</label>
+        <input class="fld" id="rvNick" maxlength="20" autocomplete="off" placeholder="Ex.: StarFan_01" value="${esc(R.nickDraft != null ? R.nickDraft : nickOf())}">
+        <textarea id="rvTxt" maxlength="200" placeholder="Conte em poucas palavras como foi (máx. 200 caracteres).">${esc(R.draft || '')}</textarea>
+        <span class="cnt" id="rvCnt">${(R.draft || '').length}/200</span>
+        <p class="nt">Ao publicar, aparecem para todos: seu nick, seu primeiro nome, seu avatar, as estrelas e seu nível.</p>${st}
         <button type="button" class="rvbtn" data-sf="send">${R.mine ? 'Atualizar avaliação' : 'Enviar avaliação'}</button>`;
     }
     const l = $('#rvList');
     if (R.revErr) l.innerHTML = '<p class="nt" style="text-align:center">Não foi possível carregar as avaliações agora.</p>';
-    else l.innerHTML = (L || []).map(x => `<article class="rvc">${avatar(x.uid, x.foto, x.nivelCor)}<div class="bd"><div class="top2"><b>${esc(mask(x.nome))}</b>${x.nivel ? lvl(x.nivel, x.nivelCor || '#ffd23a') : ''}</div><div class="stt">${stars(x.nota || 0)}</div><p>${esc(x.texto || '')}</p><small>${dt(x.ts)}${x.pedidos ? ' · ' + x.pedidos + (x.pedidos === 1 ? ' pedido' : ' pedidos') : ''}</small></div></article>`).join('');
+    else l.innerHTML = (L || []).map(x => `<article class="rvc">${avatar(x.uid, x.foto, x.nivelCor)}<div class="bd"><div class="top2">${who(x.nick, x.nome)}${x.nivel ? lvl(x.nivel, x.nivelCor || '#ffd23a') : ''}</div><div class="stt">${stars(x.nota || 0)}</div><p>${esc(x.texto || '')}</p><small>${dt(x.ts)}${x.pedidos ? ' · ' + x.pedidos + (x.pedidos === 1 ? ' pedido' : ' pedidos') : ''}</small></div></article>`).join('');
+  }
+  function saveNick(n) {
+    const uid = R.me.uid, cfg = Object.assign({}, R.avAll[uid] || avDefault(uid), { nick: n });
+    return window.SFdb.ref('avatares/' + uid).set(cfg).then(() => { R.av = cfg; R.avAll[uid] = cfg; if (R.avd) R.avd.nick = n; return true; }).catch(() => false);
   }
   function enviaRev() {
     const t = ($('#rvTxt').value || '').trim();
     if (R.rate < 1) { toast('Escolha de 1 a 5 estrelas'); return; }
     if (t.length < 5) { toast('Escreva um comentário curto'); return; }
-    const lv = nivel(nPed()), o = { uid: R.me.uid, nome: R.me.nome || 'Cliente', foto: '', nota: R.rate, texto: t.slice(0, 500), ts: Date.now(), aprovado: false, pedidos: nPed(), nivel: lv.nome, nivelCor: lv.cor };
-    window.SFdb.ref('avaliacoes/' + R.me.uid).set(o).then(() => { R.mine = o; R.draft = o.texto; toast('Avaliação enviada! Ela aparece depois da aprovação.'); renderRev(); }).catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
+    const nk = ($('#rvNick').value || '').trim();
+    if (!nickOk(nk)) { toast('Nick: 3 a 20 letras, números, _ . ou -'); return; }
+    const lv = nivel(nPed()), o = { uid: R.me.uid, nome: R.me.nome || 'Cliente', foto: '', nota: R.rate, nick: nk, texto: t.slice(0, 200), ts: Date.now(), aprovado: false, pedidos: nPed(), nivel: lv.nome, nivelCor: lv.cor };
+    if (nk !== nickOf()) saveNick(nk);
+    window.SFdb.ref('avaliacoes/' + R.me.uid).set(o).then(() => { R.nickDraft = null; R.mine = o; R.draft = o.texto; toast('Avaliação enviada! Ela aparece depois da aprovação.'); renderRev(); }).catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
   }
 
   /* ---------- MINHA CONTA ---------- */
@@ -2024,6 +2040,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       <div class="xp" style="--lc:${lv.cor}"><i style="width:${lv.pct}%"></i></div>
       <p class="nt" style="margin:0">${n} ${n === 1 ? 'pedido' : 'pedidos'}${lv.prox ? ` · faltam <b>${lv.faltam}</b> para <b>${esc(lv.prox)}</b>` : ' · nível máximo!'}</p>
       <div class="row2"><a class="rvbtn s" href="#/avaliacoes">★ Avaliar</a>${R.admin ? '<a class="rvbtn s g" href="#/admin">Painel do administrador</a>' : ''}<button type="button" class="rvbtn s g" data-sf="logout">Sair</button></div></div>
+      <div class="rvbox"><h3>Seu nick</h3><p class="nt">É o nome que aparece nas suas avaliações, junto com seu primeiro nome. De 3 a 20 letras, números, _ . ou -</p><input class="fld" id="acNick" maxlength="20" autocomplete="off" placeholder="Ex.: StarFan_01" value="${esc(nickOf())}"><button type="button" class="rvbtn s" style="margin-top:10px" data-sf="nicksave">Salvar nick</button></div>
       <div class="rvbox" id="avEd">${avEdHTML()}</div>
       <h2>Meus pedidos</h2>${n ? R.peds.map(p => `<details class="pdd"><summary><span>${dt(p.ts)} · ${p.itens || 0} ${p.itens === 1 ? 'item' : 'itens'}</span><span>${brl(p.total || 0)}</span></summary><pre>${esc(p.resumo || '')}</pre></details>`).join('') : '<p class="nt" style="text-align:center">Nenhum pedido salvo ainda. Entre antes de enviar o pedido para ele ficar aqui.</p>'}
       <h2>Meus dados</h2><div class="rvbox">${dados}</div>
@@ -2079,7 +2096,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     if (R.adm.err) { b.innerHTML = '<div class="rvbox"><p>Não foi possível carregar.</p></div>'; return; }
     const byU = {}; R.adm.cl.forEach(c => byU[c.uid] = c);
     const info = r => { const c = byU[r.uid]; const n = c ? c.peds.length : 0, tot = c ? c.peds.reduce((a, p) => a + (p.total || 0), 0) : 0; return { n, tot, email: c && c.perfil.email || '' }; };
-    const card = (r, pend) => { const i = info(r); return `<article class="rvc">${avatar(r.uid, r.foto, r.nivelCor)}<div class="bd"><div class="top2"><b>${esc(r.nome || 'Cliente')}</b><span class="stt">${stars(r.nota || 0)}</span></div><small>${esc(i.email)} · ${i.n} ${i.n === 1 ? 'pedido' : 'pedidos'} salvos · ${brl(i.tot)} · ${dt(r.ts)}</small><p>${esc(r.texto || '')}</p><div class="row2">${pend ? `<button class="rvbtn s" data-sf="apv" data-k="${esc(r.k)}">Aprovar</button>` : `<button class="rvbtn s g" data-sf="unp" data-k="${esc(r.k)}">Despublicar</button>`}<button class="rvbtn s r" data-sf="rdel" data-k="${esc(r.k)}">Excluir</button></div></div></article>`; };
+    const card = (r, pend) => { const i = info(r); return `<article class="rvc">${avatar(r.uid, r.foto, r.nivelCor)}<div class="bd"><div class="top2"><b>${esc(r.nick || '(sem nick)')}</b><span class="fnm">${esc(r.nome || 'Cliente')}</span><span class="stt">${stars(r.nota || 0)}</span></div><small>${esc(i.email)} · ${i.n} ${i.n === 1 ? 'pedido' : 'pedidos'} salvos · ${brl(i.tot)} · ${dt(r.ts)}</small><p>${esc(r.texto || '')}</p><div class="row2">${pend ? `<button class="rvbtn s" data-sf="apv" data-k="${esc(r.k)}">Aprovar</button>` : `<button class="rvbtn s g" data-sf="unp" data-k="${esc(r.k)}">Despublicar</button>`}<button class="rvbtn s r" data-sf="rdel" data-k="${esc(r.k)}">Excluir</button></div></div></article>`; };
     const pend = R.adm.revs.filter(r => r.aprovado !== true), pub = R.adm.revs.filter(r => r.aprovado === true);
     b.innerHTML = `<h2>Avaliações pendentes (${pend.length})</h2><div class="rvlist">${pend.map(r => card(r, true)).join('') || '<p class="nt" style="text-align:center">Nada pendente.</p>'}</div>
       <h2>Publicadas (${pub.length})</h2><div class="rvlist">${pub.map(r => card(r, false)).join('') || '<p class="nt" style="text-align:center">Nenhuma ainda.</p>'}</div>
@@ -2106,11 +2123,12 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     if (a === 'login') login(); else if (a === 'logout') logout();
     else if (a === 'rate') { R.rate = +t.dataset.n; $$('#rvStars button').forEach(b => b.classList.toggle('on', +b.dataset.n <= R.rate)); }
     else if (a === 'avg' || a === 'avp' || a === 'ave' || a === 'avc' || a === 'ava') avPick(a, t.dataset.i); else if (a === 'avsave') avSave();
+    else if (a === 'nicksave') { const n = ($('#acNick').value || '').trim(); if (!nickOk(n)) { toast('Nick: 3 a 20 letras, números, _ . ou -'); return; } saveNick(n).then(ok => { toast(ok ? 'Nick salvo!' : 'Não foi possível salvar agora'); if (ok) hdr(); }); }
     else if (a === 'ddedit') { if (R.editD && !dadosOk()) { toast('Preencha todos os campos'); return; } R.editD = !R.editD; aplicaResumo(); }
     else if (a === 'send') enviaRev(); else if (a === 'delme') apagaMe(); else if (a === 'csv') csv();
     else if (a === 'apv' || a === 'unp' || a === 'rdel') admAct(a, t.dataset.k);
   });
-  document.addEventListener('input', e => { if (e.target.id === 'rvTxt') R.draft = e.target.value; });
+  document.addEventListener('input', e => { if (e.target.id === 'rvTxt') { R.draft = e.target.value; const c = $('#rvCnt'); if (c) c.textContent = R.draft.length + '/200'; } else if (e.target.id === 'rvNick') R.nickDraft = e.target.value; });
   window.SFview = v => { if (v === 'rev' || v === 'acc' || v === 'adm') { if (v === 'adm' && R.me && R.admin) R.adm = null; rerender(); } };
 })();
 
