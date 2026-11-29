@@ -666,6 +666,71 @@ body[data-view="kpop"] .nav2 [data-v="kpop"]{background:var(--neon);color:var(--
 .wk svg{display:block;width:20px;height:22px;shape-rendering:crispEdges}
 .wk .f2{display:none}.wk.b .f1{display:none}.wk.b .f2{display:block}
 .wk i{position:absolute;inset:0;transform-origin:50% 50%}
+/* ===== CONTA · AVALIAÇÕES ===== */
+.h3.tv{--t:#ffd23a;--t2:#ff7ad9;--tg:rgba(255,210,58,.24);--tg2:rgba(255,122,217,.2);--tg5:rgba(255,210,58,.5);--tg16:rgba(255,210,58,.16);--tl:rgba(255,210,58,.55);--tl2:rgba(255,122,217,.5);--sh:linear-gradient(90deg,#ffd23a,#ff7ad9,#36d6ff,#fff3c4,#ffd23a)}
+.h3.tv .pl{color:#ffe27a}
+body[data-view="rev"] .nav,body[data-view="acc"] .nav,body[data-view="adm"] .nav{display:none}
+body[data-view="rev"] #view-kpop,body[data-view="acc"] #view-kpop,body[data-view="adm"] #view-kpop{display:none}
+body[data-view="rev"] .cartbar.empty,body[data-view="acc"] .cartbar.empty,body[data-view="adm"] .cartbar.empty{display:none}
+body[data-view="rev"] .nav2,body[data-view="acc"] .nav2,body[data-view="adm"] .nav2{display:flex}
+body[data-view="rev"] .top .wrap,body[data-view="acc"] .top .wrap,body[data-view="adm"] .top .wrap{justify-content:flex-start;gap:12px}
+body[data-view="rev"] .top img.logo,body[data-view="acc"] .top img.logo,body[data-view="adm"] .top img.logo{width:44px;height:44px}
+body[data-view="rev"] .brand-t,body[data-view="acc"] .brand-t,body[data-view="adm"] .brand-t{display:none}
+body[data-view="rev"] .nav2 [data-v="rev"],body[data-view="acc"] .nav2 [data-v="acc"]{background:var(--neon);color:var(--neon-ink);border-color:var(--neon)}
+.acct{flex:none;position:relative;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--lc,rgba(43,255,107,.5));background:rgba(43,255,107,.07);display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;text-decoration:none}
+.acct .avs{width:60%;height:62%}
+.acct.off .avs{opacity:.55;filter:grayscale(.6)}
+.acct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:12px}
+.avs{display:block;width:100%;height:100%}.avs i{position:static;display:block;width:100%;height:100%}.avs svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}.avs .f2{display:none}
+.avt{position:relative;flex:none;width:56px;height:56px;border-radius:14px;border:2px solid var(--lc,#ffd23a);overflow:hidden;background:#0b0b0b;display:grid;place-items:center;box-shadow:0 0 16px -4px var(--lc,#ffd23a)}
+.avt .avs{width:62%;height:62%}.avt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avt.g{width:84px;height:84px;border-radius:20px}
+.rv{max-width:880px;margin:0 auto}
+.rv h2{font-size:clamp(24px,6vw,34px);margin:30px 0 14px;text-align:center}
+.rvsum{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:24px 0 18px;padding:18px;border:1.5px solid rgba(255,210,58,.5);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,210,58,.14),transparent 65%),#0a0a07;box-shadow:0 0 30px -10px rgba(255,210,58,.6);text-align:center}
+.rvsum .big{font:900 48px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd23a;text-shadow:0 0 18px rgba(255,210,58,.7)}
+.rvsum .st{color:#ffd23a;font-size:22px;letter-spacing:3px}
+.rvsum small{display:block;color:#9aa7a0;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.rvbox{margin:0 0 22px;padding:18px 16px;border:1.5px solid rgba(255,210,58,.4);border-radius:22px;background:linear-gradient(170deg,#14120a,#070706);box-shadow:0 0 26px -10px rgba(255,210,58,.5)}
+.rvbox h3{margin:0 0 8px;font-size:20px}
+.rvbox p{margin:6px 0;color:#c9d2cc;font-size:14.5px;line-height:1.5}
+.rvbox .nt{color:#9aa7a0;font-size:12.5px}
+.rvbox textarea{width:100%;min-height:104px;margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,210,58,.4);background:#0c0c08;color:#fff;font:inherit;resize:vertical}
+.rvbox textarea:focus{outline:2px solid #ffd23a}
+.stp{display:flex;gap:4px;margin:8px 0 0}
+.stp button{background:none;border:0;padding:2px 3px;font-size:36px;line-height:1;color:#4d4a33;cursor:pointer;transition:transform .12s}
+.stp button.on{color:#ffd23a;text-shadow:0 0 14px rgba(255,210,58,.8)}
+.stp button:active{transform:scale(1.25)}
+.who{display:flex;align-items:center;gap:12px}
+.who b{display:block;font-size:16px}
+.lvl{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--lc,#ffd23a);color:var(--lc,#ffd23a);font:800 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.xp{height:12px;border-radius:99px;background:#16160f;border:1px solid #333;overflow:hidden;margin:10px 0 6px}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--lc,#ffd23a),#fff)}
+.rvbtn{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;border:0;background:#ffd23a;color:#1a1400;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.rvbtn.g{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.rvbtn.r{background:#ff4d4d;color:#fff}
+.rvbtn.s{padding:8px 14px;font-size:13px;margin-top:0}
+.rvlist{display:grid;gap:14px}
+.rvc{display:flex;gap:12px;padding:14px;border-radius:20px;border:1.5px solid rgba(255,210,58,.32);background:linear-gradient(170deg,#15130a,#080806);box-shadow:0 0 22px -12px rgba(255,210,58,.6)}
+.rvc .bd{min-width:0;flex:1}
+.rvc .top2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rvc .top2 b{font-size:15.5px}
+.rvc .stt{color:#ffd23a;letter-spacing:2px;font-size:15px}
+.rvc p{margin:6px 0 0;color:#e6ece8;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.rvc small{color:#8a948e;font-size:12px}
+.rvban{display:block;margin:26px auto 0;max-width:520px;text-align:center;padding:16px 18px;border-radius:20px;border:1.5px solid rgba(255,210,58,.6);background:linear-gradient(90deg,rgba(255,210,58,.12),rgba(255,122,217,.1));color:#ffe27a;font:800 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-transform:uppercase;text-decoration:none;box-shadow:0 0 26px -8px rgba(255,210,58,.6)}
+.acctn{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(255,210,58,.5);background:rgba(255,210,58,.06);font-size:14px;line-height:1.45;color:#f1ecd6}
+.acctn.ok{border-color:rgba(43,255,107,.5);background:rgba(43,255,107,.06);color:#d8f5e0}
+.acctn button{margin-top:8px}
+.pdd{border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:8px 0;background:#0b0b0b}
+.pdd summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14.5px}
+.pdd pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#cfd8d2}
+.adt{width:100%;border-collapse:collapse;font-size:13.5px}
+.adt th,.adt td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+.adt th{color:#9aa7a0;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.admw{overflow-x:auto}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 /* ampliar foto */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 40px rgba(43,255,107,.3)}
@@ -692,6 +757,7 @@ body[data-view="kpop"] .nav2 [data-v="kpop"]{background:var(--neon);color:var(--
     <a href="#/suportes" data-v="sup">Suportes</a>
     <a href="#/chaveiros" data-v="chav">Chaveiros</a>
     <a href="#/personalizados" data-v="custom">Personalizados</a>
+    <a href="#/avaliacoes" data-v="rev">★ Avaliações</a>
   </nav>
 </div><div class="walk" id="walk" aria-hidden="true"></div></div>
 
@@ -797,6 +863,7 @@ body[data-view="kpop"] .nav2 [data-v="kpop"]{background:var(--neon);color:var(--
 
   <div class="sel"><h2>Escolha sua <span class="neon">fase</span></h2><small class="pix">5 mundos · 5 abertos</small></div>
   <div class="stages" id="stages"></div>
+  <a class="rvban" href="#/avaliacoes">★ Veja o que os clientes dizem · Avaliações ▶</a>
 
   <section class="como">
     <h2>Como <span class="neon">jogar</span></h2>
@@ -886,6 +953,26 @@ body[data-view="kpop"] .nav2 [data-v="kpop"]{background:var(--neon);color:var(--
   <footer style="text-align:center">Studio Flex 3D · Impressão 3D · Valores sujeitos a alteração</footer>
 </main>
 
+<main class="wrap home" id="view-rev" hidden>
+  <section class="hero" id="hero-rev"></section>
+  <div class="rv">
+    <div class="rvsum" id="rvSum"></div>
+    <div class="rvbox" id="rvForm"></div>
+    <div class="rvlist" id="rvList"></div>
+  </div>
+  <footer style="text-align:center">Studio Flex 3D · Impressão 3D · Avaliações conferidas pela equipe</footer>
+</main>
+
+<main class="wrap home" id="view-acc" hidden>
+  <section class="hero" id="hero-acc"></section>
+  <div class="rv" id="accBody"></div>
+  <footer style="text-align:center">Studio Flex 3D · Impressão 3D</footer>
+</main>
+
+<main class="wrap home" id="view-adm" hidden>
+  <div class="rv" id="admBody"></div>
+</main>
+
 <main class="wrap home" id="view-breve" hidden>
   <section class="breve" id="breveBox"></section>
   <footer style="text-align:center">Studio Flex 3D · Impressão 3D</footer>
@@ -942,6 +1029,7 @@ body[data-view="kpop"] .nav2 [data-v="kpop"]{background:var(--neon);color:var(--
         </div></div>
       <div class="full"><label for="fObs">Observações</label><textarea id="fObs" placeholder="Algum detalhe do pedido?"></textarea></div>
     </div>
+    <div class="acctn" id="acctNudge" hidden></div>
     <div class="acts">
       <a class="btn solid" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
       <button type="button" class="btn" id="copy">Copiar pedido</button>
@@ -1616,14 +1704,23 @@ function hudRun() {
 }
 function rota() {
   const h = location.hash; let v = 'home', slug = '';
-  if (h === '#/kpop') v = 'kpop'; else if (h === '#/personalizados') v = 'custom'; else if (h === '#/personagens') v = 'pers'; else if (h === '#/suportes') v = 'sup'; else if (h === '#/chaveiros') v = 'chav'; else if (h.startsWith('#/fase/')) { v = 'breve'; slug = h.slice(7); }
+  if (h === '#/kpop') v = 'kpop'; else if (h === '#/personalizados') v = 'custom'; else if (h === '#/personagens') v = 'pers'; else if (h === '#/suportes') v = 'sup'; else if (h === '#/chaveiros') v = 'chav'; else if (h === '#/avaliacoes') v = 'rev'; else if (h === '#/conta') v = 'acc'; else if (h === '#/admin') v = 'adm'; else if (h.startsWith('#/fase/')) { v = 'breve'; slug = h.slice(7); }
   document.body.dataset.view = v;
-  $('#view-home').hidden = v !== 'home'; $('#view-kpop').hidden = v !== 'kpop'; $('#view-breve').hidden = v !== 'breve'; $('#view-custom').hidden = v !== 'custom'; $('#view-pers').hidden = v !== 'pers'; $('#view-sup').hidden = v !== 'sup'; $('#view-chav').hidden = v !== 'chav';
+  $('#view-home').hidden = v !== 'home'; $('#view-kpop').hidden = v !== 'kpop'; $('#view-breve').hidden = v !== 'breve'; $('#view-custom').hidden = v !== 'custom'; $('#view-pers').hidden = v !== 'pers'; $('#view-sup').hidden = v !== 'sup'; $('#view-chav').hidden = v !== 'chav'; $('#view-rev').hidden = v !== 'rev'; $('#view-acc').hidden = v !== 'acc'; $('#view-adm').hidden = v !== 'adm';
   if (v === 'breve') renderBreve(slug);
-  if (v === 'home' || v === 'pers' || v === 'sup' || v === 'chav' || v === 'kpop') hudRun();
+  if (v === 'home' || v === 'pers' || v === 'sup' || v === 'chav' || v === 'kpop' || v === 'rev' || v === 'acc') hudRun();
+  if (window.SFview) window.SFview(v);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', rota);
+/* ===== Firebase compartilhado (banco + login) ===== */
+const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 'studioflex3d-e38ff.firebaseapp.com', databaseURL: 'https://studioflex3d-e38ff-default-rtdb.firebaseio.com', projectId: 'studioflex3d-e38ff', storageBucket: 'studioflex3d-e38ff.firebasestorage.app', messagingSenderId: '502995259840', appId: '1:502995259840:web:0598cebe35b0ab3344f825' };
+(function () {
+  const V = '10.12.2';
+  const ld = f => window.__SF_MOCK ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `https://www.gstatic.com/firebasejs/${V}/${f}`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  window.SFready = ld('firebase-app-compat.js').then(() => ld('firebase-database-compat.js')).then(() => { window.SFapp = firebase.initializeApp(SF_CFG); window.SFdb = firebase.database(window.SFapp); });
+  window.SFauthReady = window.SFready.then(() => ld('firebase-auth-compat.js')).then(() => { window.SFauth = firebase.auth(window.SFapp); });
+})();
 /* ===== bonequinhos (presença em tempo real) ===== */
 (function () {
   const FB = { databaseURL: 'https://studioflex3d-e38ff-default-rtdb.firebaseio.com', projectId: 'studioflex3d-e38ff' };
@@ -1663,6 +1760,7 @@ addEventListener('hashchange', rota);
     const svg = h => `<svg viewBox="0 0 12 13" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
     return `<i><span class="f1">${svg(frame(0))}</span><span class="f2">${svg(frame(1))}</span></i>`;
   }
+  window.SFsprite = id => sprite(id);
   function add(id) {
     if (W_.has(id) || W_.size >= MAX) return;
     const r = rng(hash(id) ^ 0x9e3779b9);
@@ -1699,8 +1797,8 @@ addEventListener('hashchange', rota);
   sync([me]);
   function ld(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   const V = '10.12.2';
-  ld(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`).then(() => ld(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`)).then(() => {
-    const app = firebase.initializeApp(FB), db = firebase.database(app);
+  window.SFready.then(() => {
+    const db = window.SFdb;
     const mine = db.ref('online/' + me), conn = db.ref('.info/connected');
     conn.on('value', sn => { if (sn.val() === true) { mine.onDisconnect().remove(); mine.set(Date.now()); } });
     db.ref('online').on('value', sn => {
@@ -1711,6 +1809,210 @@ addEventListener('hashchange', rota);
     });
     addEventListener('pagehide', () => { try { mine.remove(); } catch (e) { } });
   }).catch(() => { });
+})();
+
+/* ===== conta do cliente · histórico · avaliações · painel ===== */
+(function () {
+  const NIV = [[0, 'Novato', '#9aa7a0'], [1, 'Player 1', '#2BFF6B'], [3, 'Veterano', '#36d6ff'], [6, 'Mestre', '#a66bff'], [10, 'Lendário', '#ffd23a']];
+  function nivel(n) { let i = 0; NIV.forEach((x, k) => { if (n >= x[0]) i = k; }); const a = NIV[i], nx = NIV[i + 1]; return { i, nome: a[1], cor: a[2], prox: nx ? nx[1] : null, faltam: nx ? nx[0] - n : 0, pct: nx ? Math.round((n - a[0]) / (nx[0] - a[0]) * 100) : 100 }; }
+  const R = { me: null, prof: null, peds: [], admin: false, mine: null, revs: null, revErr: false, authErr: false, rate: 0, draft: '', del: false, adm: null };
+  const cur = () => document.body.dataset.view;
+  const okUrl = u => /^https:\/\//.test(u || '') ? u : '';
+  const dt = ts => ts ? new Date(ts).toLocaleDateString('pt-BR') : '';
+  const mask = n => { const p = String(n || 'Cliente').trim().split(/\s+/).filter(Boolean); return p.length > 1 ? p[0] + ' ' + p[p.length - 1][0].toUpperCase() + '.' : (p[0] || 'Cliente'); };
+  const spr = id => window.SFsprite ? window.SFsprite(id || 'x') : '';
+  const avatar = (id, foto, cor, g) => `<span class="avt${g ? ' g' : ''}" style="--lc:${cor || '#ffd23a'}"><span class="avs">${spr(id)}</span>${okUrl(foto) ? `<img src="${esc(okUrl(foto))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+  const lvl = (nome, cor) => `<span class="lvl" style="--lc:${cor}">${pixSVG('star', 1, { X: cor, w: '#fff' })} ${esc(nome)}</span>`;
+  const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const nPed = () => R.peds.length;
+  const rerender = () => { const v = cur(); if (v === 'rev') renderRev(); else if (v === 'acc') renderAcc(); else if (v === 'adm') renderAdm(); };
+
+  /* heróis */
+  $('#hero-rev').innerHTML = heroHTML({ t: 'tv', pill: 'Mural · Avaliações', l1: 'Quem pediu,', l2: 'aprovou', tagb: 'Feedbacks de clientes reais.', tag: 'Só quem já fez pedido pode avaliar, e cada avaliação é conferida pela nossa equipe antes de aparecer aqui.', chips: [{ l: 'Clientes reais', c: '#2BFF6B' }, { l: 'Conferidas pela equipe', c: '#36d6ff' }, { l: 'Nível por pedidos', c: '#ffd23a' }], badge: '★ MURAL DE AVALIAÇÕES ★', press: '▼ veja o que dizem ▼' });
+  $('#hero-acc').innerHTML = heroHTML({ t: 'tv', pill: 'Sua conta · Player', l1: 'Seu perfil', l2: 'de jogador', tagb: 'Histórico, nível e avaliações.', tag: 'Entre com o Google para guardar seus dados e pedidos, subir de nível e deixar sua avaliação.', chips: [{ l: 'Seus pedidos', c: '#2BFF6B' }, { l: 'Seu nível', c: '#ffd23a' }, { l: 'Sua avaliação', c: '#ff7ad9' }], badge: '★ ENTRE E SUBA DE NÍVEL ★', press: '▼ sua conta ▼' });
+
+  /* cabeçalho: botão da conta */
+  const top = document.querySelector('.top .wrap');
+  const ab = document.createElement('a'); ab.className = 'acct off'; ab.id = 'acct'; ab.href = '#/conta'; ab.title = 'Minha conta'; ab.setAttribute('aria-label', 'Minha conta'); top.appendChild(ab);
+  function hdr() {
+    const a = $('#acct'); if (!a) return;
+    if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid)}</span>${okUrl(R.me.foto) ? `<img src="${esc(okUrl(R.me.foto))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}`; a.title = R.me.nome + ' · ' + lv.nome; }
+    else { a.className = 'acct off'; a.style.removeProperty('--lc'); a.innerHTML = `<span class="avs">${spr('visitante')}</span>`; a.title = 'Entrar'; }
+    nudge();
+  }
+  function nudge() {
+    const n = $('#acctNudge'); if (!n) return;
+    if (R.authErr) { n.hidden = true; return; }
+    n.hidden = false;
+    if (R.me) { n.className = 'acctn ok'; n.innerHTML = `✔ Você entrou como <b>${esc(mask(R.me.nome))}</b>. Ao enviar, este pedido e seus dados ficam salvos no seu histórico.`; }
+    else { n.className = 'acctn'; n.innerHTML = `Entre com o Google para <b>salvar seus dados e pedidos</b>, subir de nível e poder avaliar. Não é obrigatório.<br><button type="button" class="rvbtn s" data-sf="login">Entrar com Google</button>`; }
+  }
+
+  /* login */
+  function login() {
+    const a = window.SFauth; if (!a) { toast('Login indisponível agora. Tente em instantes.'); return; }
+    const p = new firebase.auth.GoogleAuthProvider(); a.languageCode = 'pt-BR';
+    a.signInWithPopup(p).catch(e => {
+      const c = (e && e.code) || '';
+      if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') a.signInWithRedirect(p);
+      else if (c === 'auth/unauthorized-domain') toast('Este endereço ainda não foi autorizado no login.');
+      else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast('Não foi possível entrar. Tente de novo.');
+    });
+  }
+  function logout() { if (window.SFauth) window.SFauth.signOut(); }
+
+  /* dados do cliente */
+  function prefill() {
+    const d = (R.prof && R.prof.dados) || {}; let ch = false;
+    if (d.doc === 'CNPJ' && !F.cpf && F.doc !== 'CNPJ') { F.doc = 'CNPJ'; ajustaDoc(); }
+    [['fName', 'name', d.name || (R.me && R.me.nome)], ['fCpf', 'cpf', d.cpf], ['fCep', 'cep', d.cep], ['fRua', 'rua', d.rua], ['fNumero', 'numero', d.numero], ['fBairro', 'bairro', d.bairro], ['fCidade', 'cidade', d.cidade], ['fUf', 'uf', d.uf], ['fRef', 'ref', d.ref]].forEach(([id, k, v]) => {
+      if (v && !(F[k] || '').trim()) { F[k] = v; const el = $('#' + id); if (el) el.value = v; ch = true; }
+    });
+    if (ch) { save(); refresh(); }
+  }
+  function loadMe() {
+    const db = window.SFdb, uid = R.me.uid;
+    db.ref('clientes/' + uid).once('value').then(sn => {
+      const v = sn.val() || {}; R.prof = v.perfil || null;
+      R.peds = Object.keys(v.pedidos || {}).map(k => Object.assign({ id: k }, v.pedidos[k])).sort((a, b) => b.ts - a.ts);
+      prefill(); hdr(); rerender();
+    }).catch(() => rerender());
+    db.ref('avaliacoes/' + uid).once('value').then(sn => { R.mine = sn.val(); if (R.mine && !R.rate) { R.rate = R.mine.nota; R.draft = R.mine.texto || ''; } rerender(); }).catch(() => { });
+    db.ref('clientes').limitToFirst(1).once('value').then(() => { R.admin = true; hdr(); rerender(); }).catch(() => { });
+  }
+  window.SFauthReady.then(() => {
+    window.SFauth.onAuthStateChanged(u => {
+      R.me = u ? { uid: u.uid, nome: u.displayName || '', email: u.email || '', foto: u.photoURL || '' } : null;
+      R.prof = null; R.peds = []; R.admin = false; R.mine = null; R.rate = 0; R.draft = ''; R.adm = null;
+      hdr(); rerender(); if (u) loadMe();
+    });
+    if (window.SFauth.getRedirectResult) window.SFauth.getRedirectResult().catch(() => { });
+  }).catch(() => { R.authErr = true; hdr(); rerender(); });
+  hdr();
+
+  /* salvar pedido ao enviar */
+  function salvaPedido() {
+    if (!R.me || !window.SFdb) return;
+    const resumo = buildMessage().slice(0, 3900);
+    if (R._ls === resumo && Date.now() - R._lt < 300000) return; R._ls = resumo; R._lt = Date.now();
+    const t = totals(), total = Math.round((t.total + taxaAtual()) * 100) / 100, uid = R.me.uid;
+    const ped = { ts: Date.now(), total, itens: t.count + (hasCustom() ? 1 : 0), resumo, status: 'enviado' };
+    const id = window.SFdb.ref('clientes/' + uid + '/pedidos').push().key;
+    const perfil = { nome: (F.name || '').trim() || R.me.nome || '', email: R.me.email || '', foto: R.me.foto || '', atualizado: Date.now(), dados: { name: (F.name || '').trim(), doc: F.doc || 'CPF', cpf: (F.cpf || '').trim(), cep: (F.cep || '').trim(), rua: (F.rua || '').trim(), numero: (F.numero || '').trim(), bairro: (F.bairro || '').trim(), cidade: (F.cidade || '').trim(), uf: F.uf || '', ref: (F.ref || '').trim() } };
+    const up = {}; up['clientes/' + uid + '/perfil'] = perfil; up['clientes/' + uid + '/pedidos/' + id] = ped;
+    window.SFdb.ref().update(up).then(() => { R.peds.unshift(Object.assign({ id }, ped)); R.prof = perfil; hdr(); rerender(); }).catch(() => { });
+  }
+  $('#wa').addEventListener('click', salvaPedido);
+  $('#copy').addEventListener('click', salvaPedido);
+
+  /* ---------- AVALIAÇÕES ---------- */
+  let subbed = false;
+  function subRev() {
+    if (subbed || !window.SFdb) return; subbed = true;
+    window.SFdb.ref('avaliacoes').orderByChild('aprovado').equalTo(true).on('value', sn => {
+      const a = []; sn.forEach(c => { a.push(c.val()); }); a.sort((x, y) => y.ts - x.ts); R.revs = a; R.revErr = false; if (cur() === 'rev') renderRev();
+    }, () => { R.revs = []; R.revErr = true; if (cur() === 'rev') renderRev(); });
+  }
+  function loginBox(txt) { return `<h3>Entre para avaliar</h3><p>${txt}</p><button type="button" class="rvbtn" data-sf="login">Entrar com Google</button><p class="nt">Usamos só seu nome, e-mail e foto do Google. Você pode pedir a exclusão dos seus dados quando quiser, em Minha conta.</p>`; }
+  function renderRev() {
+    if (window.SFready) window.SFready.then(subRev).catch(() => { R.revs = []; R.revErr = true; });
+    const L = R.revs, s = $('#rvSum');
+    if (L === null) s.innerHTML = '<div class="st">Carregando avaliações…</div>';
+    else if (!L.length) s.innerHTML = '<div><div class="st">☆☆☆☆☆</div><small>Ainda sem avaliações. Seja o primeiro!</small></div>';
+    else { const m = L.reduce((a, x) => a + (x.nota || 0), 0) / L.length; s.innerHTML = `<div class="big">${m.toFixed(1).replace('.', ',')}</div><div><div class="st">${stars(Math.round(m))}</div><small>${L.length} ${L.length === 1 ? 'avaliação' : 'avaliações'}</small></div>`; }
+    const f = $('#rvForm');
+    if (R.authErr) f.innerHTML = '<h3>Avaliar</h3><p>O login não está disponível agora. Tente de novo mais tarde.</p>';
+    else if (!R.me) f.innerHTML = loginBox('Para manter o mural confiável, só clientes que já fizeram pedido podem avaliar. Entre com sua conta Google.');
+    else if (!nPed()) f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, nivel(0).cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(nivel(0).nome, nivel(0).cor)}</div></div><p>A avaliação é liberada depois do seu <b>primeiro pedido</b> feito por aqui. Quando você enviar um pedido logado, ele aparece em <a href="#/conta" style="color:#ffd23a">Minha conta</a> e você pode avaliar.</p>`;
+    else {
+      const lv = nivel(nPed()), st = R.mine ? (R.mine.aprovado === true ? '<p class="nt">✔ Sua avaliação está publicada. Se editar, ela volta para aprovação.</p>' : '<p class="nt">⏳ Sua avaliação foi enviada e aguarda a aprovação da equipe.</p>') : '';
+      f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, lv.cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(lv.nome, lv.cor)}</div></div>
+        <div class="stp" id="rvStars" role="radiogroup" aria-label="Nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-sf="rate" data-n="${n}" class="${n <= R.rate ? 'on' : ''}" aria-label="${n} estrelas">★</button>`).join('')}</div>
+        <textarea id="rvTxt" maxlength="500" placeholder="Conte como foi sua experiência com o pedido, o atendimento e a peça.">${esc(R.draft || '')}</textarea>
+        <p class="nt">Ao publicar, aparecem para todos: seu nome (primeiro nome e inicial), sua foto do Google e seu nível.</p>${st}
+        <button type="button" class="rvbtn" data-sf="send">${R.mine ? 'Atualizar avaliação' : 'Enviar avaliação'}</button>`;
+    }
+    const l = $('#rvList');
+    if (R.revErr) l.innerHTML = '<p class="nt" style="text-align:center">Não foi possível carregar as avaliações agora.</p>';
+    else l.innerHTML = (L || []).map(x => `<article class="rvc">${avatar(x.uid, x.foto, x.nivelCor)}<div class="bd"><div class="top2"><b>${esc(mask(x.nome))}</b>${x.nivel ? lvl(x.nivel, x.nivelCor || '#ffd23a') : ''}</div><div class="stt">${stars(x.nota || 0)}</div><p>${esc(x.texto || '')}</p><small>${dt(x.ts)}${x.pedidos ? ' · ' + x.pedidos + (x.pedidos === 1 ? ' pedido' : ' pedidos') : ''}</small></div></article>`).join('');
+  }
+  function enviaRev() {
+    const t = ($('#rvTxt').value || '').trim();
+    if (R.rate < 1) { toast('Escolha de 1 a 5 estrelas'); return; }
+    if (t.length < 5) { toast('Escreva um comentário curto'); return; }
+    const lv = nivel(nPed()), o = { uid: R.me.uid, nome: R.me.nome || 'Cliente', foto: R.me.foto || '', nota: R.rate, texto: t.slice(0, 500), ts: Date.now(), aprovado: false, pedidos: nPed(), nivel: lv.nome, nivelCor: lv.cor };
+    window.SFdb.ref('avaliacoes/' + R.me.uid).set(o).then(() => { R.mine = o; R.draft = o.texto; toast('Avaliação enviada! Ela aparece depois da aprovação.'); renderRev(); }).catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
+  }
+
+  /* ---------- MINHA CONTA ---------- */
+  function renderAcc() {
+    const b = $('#accBody');
+    if (R.authErr) { b.innerHTML = '<div class="rvbox"><h3>Conta indisponível</h3><p>O login não está disponível agora. Tente de novo mais tarde.</p></div>'; return; }
+    if (!R.me) { b.innerHTML = `<div class="rvbox">${loginBox('Com a sua conta você guarda seus dados e pedidos, sobe de nível a cada pedido e pode deixar sua avaliação no mural.')}</div>`; return; }
+    const n = nPed(), lv = nivel(n), d = (R.prof && R.prof.dados) || {};
+    const dados = R.prof ? `<p>${esc(d.name || R.prof.nome || '')}</p><p>${esc((d.doc || 'CPF') + ': ' + (d.cpf || '—'))}</p><p>${esc([d.rua, d.numero].filter(Boolean).join(', '))}${d.bairro ? ' · ' + esc(d.bairro) : ''}</p><p>${esc([d.cidade, d.uf].filter(Boolean).join('/'))}${d.cep ? ' · CEP ' + esc(d.cep) : ''}</p>${d.ref ? '<p class="nt">Ref.: ' + esc(d.ref) + '</p>' : ''}` : '<p class="nt">Seus dados são salvos quando você enviar o primeiro pedido logado.</p>';
+    b.innerHTML = `<div class="rvbox"><div class="who">${avatar(R.me.uid, R.me.foto, lv.cor, true)}<div><b style="font-size:19px">${esc(R.me.nome || 'Cliente')}</b><div class="nt" style="margin:2px 0 6px">${esc(R.me.email)}</div>${lvl(lv.nome, lv.cor)}</div></div>
+      <div class="xp" style="--lc:${lv.cor}"><i style="width:${lv.pct}%"></i></div>
+      <p class="nt" style="margin:0">${n} ${n === 1 ? 'pedido' : 'pedidos'}${lv.prox ? ` · faltam <b>${lv.faltam}</b> para <b>${esc(lv.prox)}</b>` : ' · nível máximo!'}</p>
+      <div class="row2"><a class="rvbtn s" href="#/avaliacoes">★ Avaliar</a>${R.admin ? '<a class="rvbtn s g" href="#/admin">Painel do administrador</a>' : ''}<button type="button" class="rvbtn s g" data-sf="logout">Sair</button></div></div>
+      <h2>Meus pedidos</h2>${n ? R.peds.map(p => `<details class="pdd"><summary><span>${dt(p.ts)} · ${p.itens || 0} ${p.itens === 1 ? 'item' : 'itens'}</span><span>${brl(p.total || 0)}</span></summary><pre>${esc(p.resumo || '')}</pre></details>`).join('') : '<p class="nt" style="text-align:center">Nenhum pedido salvo ainda. Entre antes de enviar o pedido para ele ficar aqui.</p>'}
+      <h2>Meus dados</h2><div class="rvbox">${dados}</div>
+      <div class="rvbox"><h3>Privacidade</h3><p class="nt">Seus dados são usados apenas para atender seus pedidos e para o contato da Studio Flex 3D. Você pode apagar tudo a qualquer momento.</p><button type="button" class="rvbtn s r" data-sf="delme">${R.del ? 'Toque de novo para confirmar a exclusão' : 'Excluir meus dados'}</button></div>`;
+  }
+  function apagaMe() {
+    if (!R.del) { R.del = true; renderAcc(); setTimeout(() => { R.del = false; if (cur() === 'acc') renderAcc(); }, 6000); return; }
+    const uid = R.me.uid, db = window.SFdb;
+    Promise.all([db.ref('clientes/' + uid).remove(), db.ref('avaliacoes/' + uid).remove()]).then(() => { R.peds = []; R.prof = null; R.mine = null; R.del = false; hdr(); renderAcc(); toast('Seus dados foram excluídos'); }).catch(() => toast('Não foi possível excluir agora'));
+  }
+
+  /* ---------- PAINEL DO ADMINISTRADOR ---------- */
+  function loadAdm() {
+    const db = window.SFdb; if (!db) return;
+    Promise.all([db.ref('avaliacoes').once('value'), db.ref('clientes').once('value')]).then(([a, c]) => {
+      const revs = [], cl = []; a.forEach(x => { revs.push(Object.assign({ k: x.key }, x.val())); });
+      c.forEach(x => { const v = x.val() || {}; const ps = Object.keys(v.pedidos || {}).map(k => Object.assign({ id: k }, v.pedidos[k])).sort((p, q) => q.ts - p.ts); cl.push({ uid: x.key, perfil: v.perfil || {}, peds: ps }); });
+      R.adm = { revs: revs.sort((p, q) => q.ts - p.ts), cl: cl }; renderAdm();
+    }).catch(() => { R.adm = { err: true }; renderAdm(); });
+  }
+  function renderAdm() {
+    const b = $('#admBody');
+    if (!R.me) { b.innerHTML = `<div class="rvbox">${loginBox('Entre com a conta de administrador.')}</div>`; return; }
+    if (!R.admin) { b.innerHTML = '<div class="rvbox"><h3>Sem permissão</h3><p>Esta área é só da administração.</p></div>'; return; }
+    if (!R.adm) { b.innerHTML = '<div class="rvbox"><p>Carregando…</p></div>'; loadAdm(); return; }
+    if (R.adm.err) { b.innerHTML = '<div class="rvbox"><p>Não foi possível carregar.</p></div>'; return; }
+    const byU = {}; R.adm.cl.forEach(c => byU[c.uid] = c);
+    const info = r => { const c = byU[r.uid]; const n = c ? c.peds.length : 0, tot = c ? c.peds.reduce((a, p) => a + (p.total || 0), 0) : 0; return { n, tot, email: c && c.perfil.email || '' }; };
+    const card = (r, pend) => { const i = info(r); return `<article class="rvc">${avatar(r.uid, r.foto, r.nivelCor)}<div class="bd"><div class="top2"><b>${esc(r.nome || 'Cliente')}</b><span class="stt">${stars(r.nota || 0)}</span></div><small>${esc(i.email)} · ${i.n} ${i.n === 1 ? 'pedido' : 'pedidos'} salvos · ${brl(i.tot)} · ${dt(r.ts)}</small><p>${esc(r.texto || '')}</p><div class="row2">${pend ? `<button class="rvbtn s" data-sf="apv" data-k="${esc(r.k)}">Aprovar</button>` : `<button class="rvbtn s g" data-sf="unp" data-k="${esc(r.k)}">Despublicar</button>`}<button class="rvbtn s r" data-sf="rdel" data-k="${esc(r.k)}">Excluir</button></div></div></article>`; };
+    const pend = R.adm.revs.filter(r => r.aprovado !== true), pub = R.adm.revs.filter(r => r.aprovado === true);
+    b.innerHTML = `<h2>Avaliações pendentes (${pend.length})</h2><div class="rvlist">${pend.map(r => card(r, true)).join('') || '<p class="nt" style="text-align:center">Nada pendente.</p>'}</div>
+      <h2>Publicadas (${pub.length})</h2><div class="rvlist">${pub.map(r => card(r, false)).join('') || '<p class="nt" style="text-align:center">Nenhuma ainda.</p>'}</div>
+      <h2>Clientes (${R.adm.cl.length})</h2><div class="row2" style="justify-content:center;margin:0 0 12px"><button class="rvbtn s" data-sf="csv">Exportar planilha (CSV)</button></div>
+      <div class="admw">${R.adm.cl.map(c => { const p = c.perfil, d = p.dados || {}, tot = c.peds.reduce((a, q) => a + (q.total || 0), 0); return `<details class="pdd"><summary><span>${esc(p.nome || '(sem nome)')} · ${esc(p.email || '')}</span><span>${c.peds.length} ped. · ${brl(tot)}</span></summary><pre>${esc([d.name, (d.doc || 'CPF') + ': ' + (d.cpf || ''), [d.rua, d.numero, d.bairro].filter(Boolean).join(', '), [d.cidade, d.uf].filter(Boolean).join('/') + ' CEP ' + (d.cep || ''), d.ref ? 'Ref: ' + d.ref : ''].filter(Boolean).join('\n'))}</pre>${c.peds.map(q => `<details class="pdd"><summary><span>${dt(q.ts)} · ${q.itens || 0} itens</span><span>${brl(q.total || 0)}</span></summary><pre>${esc(q.resumo || '')}</pre></details>`).join('')}</details>`; }).join('') || '<p class="nt" style="text-align:center">Nenhum cliente ainda.</p>'}</div>`;
+  }
+  function csv() {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [['Nome', 'E-mail', 'Documento', 'CEP', 'Endereço', 'Cidade/UF', 'Pedidos', 'Total', 'Último pedido']];
+    R.adm.cl.forEach(c => { const p = c.perfil, d = p.dados || {}; rows.push([p.nome, p.email, (d.doc || '') + ' ' + (d.cpf || ''), d.cep, [d.rua, d.numero, d.bairro].filter(Boolean).join(', '), [d.cidade, d.uf].filter(Boolean).join('/'), c.peds.length, c.peds.reduce((a, x) => a + (x.total || 0), 0).toFixed(2).replace('.', ','), c.peds[0] ? dt(c.peds[0].ts) : '']); });
+    const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'clientes-studioflex3d.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function admAct(act, k) {
+    const db = window.SFdb, r = R.adm.revs.find(x => x.k === k), done = () => { R.adm = null; renderAdm(); };
+    if (act === 'apv') { const c = R.adm.cl.find(x => x.uid === k), n = c ? c.peds.length : 0, lv = nivel(n); db.ref('avaliacoes/' + k).update({ aprovado: true, pedidos: n, nivel: lv.nome, nivelCor: lv.cor }).then(done).catch(() => toast('Falhou')); }
+    else if (act === 'unp') db.ref('avaliacoes/' + k).update({ aprovado: false }).then(done).catch(() => toast('Falhou'));
+    else if (act === 'rdel') db.ref('avaliacoes/' + k).remove().then(done).catch(() => toast('Falhou'));
+  }
+
+  /* cliques */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-sf]'); if (!t) return; const a = t.dataset.sf;
+    if (a === 'login') login(); else if (a === 'logout') logout();
+    else if (a === 'rate') { R.rate = +t.dataset.n; $$('#rvStars button').forEach(b => b.classList.toggle('on', +b.dataset.n <= R.rate)); }
+    else if (a === 'send') enviaRev(); else if (a === 'delme') apagaMe(); else if (a === 'csv') csv();
+    else if (a === 'apv' || a === 'unp' || a === 'rdel') admAct(a, t.dataset.k);
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'rvTxt') R.draft = e.target.value; });
+  window.SFview = v => { if (v === 'rev' || v === 'acc' || v === 'adm') { if (v === 'adm' && R.me && R.admin) R.adm = null; rerender(); } };
 })();
 
 rota();
