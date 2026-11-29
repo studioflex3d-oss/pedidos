@@ -1034,7 +1034,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
       <div><label for="fBairro">Bairro *</label><input class="fld" id="fBairro" autocomplete="off" placeholder="Bairro"></div>
       <div><label for="fCidade">Cidade *</label><input class="fld" id="fCidade" autocomplete="address-level2" placeholder="Cidade"></div>
       <div><label for="fUf">Estado *</label><select class="fld" id="fUf"><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
-      <div class="full"><label for="fRef">Ponto de referência *</label><input class="fld" id="fRef" autocomplete="off" placeholder="Ex.: próximo à padaria, casa azul, apto 302"></div>
+      <div class="full"><label for="fRef">Ponto de referência (opcional)</label><input class="fld" id="fRef" autocomplete="off" placeholder="Ex.: próximo à padaria, casa azul, apto 302"></div>
       <div class="full"><label id="lPag">Forma de pagamento *</label>
         <div class="pag" id="fPag" role="radiogroup" aria-labelledby="lPag">
           <label class="op"><input type="radio" name="pag" value="Pix"><span>Pix</span></label>
@@ -1189,7 +1189,7 @@ function ajustaDoc() {
 function faltando() {
   const out = [];
   CAMPOS.forEach(([id, k, nome]) => {
-    const v = (F[k] || '').trim(); let bad = !v;
+    const v = (F[k] || '').trim(); let bad = !v && k !== 'ref';
     if (v && k === 'cpf') bad = F.doc === 'CNPJ' ? !cnpjOk(v) : !cpfOk(v);
     if (v && k === 'cep') bad = v.replace(/\D/g, '').length !== 8;
     if (v && k === 'name') bad = F.doc !== 'CNPJ' && v.split(/\s+/).length < 2;
@@ -1311,7 +1311,7 @@ function buildMessage() {
   out.push(F.doc + ': ' + F.cpf.trim());
   out.push(`Endereço: ${F.rua.trim()}, ${F.numero.trim()} · ${F.bairro.trim()}`);
   out.push(`${F.cidade.trim()}/${F.uf} · CEP ${F.cep.trim()}`);
-  out.push('Referência: ' + F.ref.trim());
+  if (F.ref.trim()) out.push('Referência: ' + F.ref.trim());
   out.push('Pagamento: ' + F.pag);
   out.push('');
   const FASE_NOME = { kpop: 'PRODUTOS K-POP', personagens: 'PERSONAGENS', suportes: 'SUPORTES DE CONTROLE E GAMES', chaveiros: 'CHAVEIROS DIVERSOS' }; let fa = null;
@@ -1914,7 +1914,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     if (ch) { save(); refresh(); }
     R.dd = !!(R.prof && dadosOk()); R.editD = false; aplicaResumo();
   }
-  const DD = ['fName', 'fCpf', 'fCep', 'fRua', 'fNumero', 'fBairro', 'fCidade', 'fUf', 'fRef'];
+  const DD = ['fName', 'fCpf', 'fCep', 'fRua', 'fNumero', 'fBairro', 'fCidade', 'fUf'];
   const dadosOk = () => !faltando().some(x => DD.includes(x.id));
   function aplicaResumo() {
     const box = $('#dadosRes'); if (!box) return;
@@ -1950,17 +1950,28 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
 
   /* salvar pedido ao enviar */
   function salvaPedido() {
-    if (!R.me || !window.SFdb) return;
+    if (!R.me || !window.SFdb) return null;
     const resumo = buildMessage().slice(0, 3900);
-    if (R._ls === resumo && Date.now() - R._lt < 300000) return; R._ls = resumo; R._lt = Date.now();
+    if (R._ls === resumo && Date.now() - R._lt < 300000) return null; R._ls = resumo; R._lt = Date.now();
     const t = totals(), total = Math.round((t.total + taxaAtual()) * 100) / 100, uid = R.me.uid;
     const ped = { ts: Date.now(), total, itens: t.count + (hasCustom() ? 1 : 0), resumo, status: 'enviado' };
     const id = window.SFdb.ref('clientes/' + uid + '/pedidos').push().key;
     const perfil = { nome: (F.name || '').trim() || R.me.nome || '', email: R.me.email || '', foto: R.me.foto || '', atualizado: Date.now(), dados: { name: (F.name || '').trim(), doc: F.doc || 'CPF', cpf: (F.cpf || '').trim(), cep: (F.cep || '').trim(), rua: (F.rua || '').trim(), numero: (F.numero || '').trim(), bairro: (F.bairro || '').trim(), cidade: (F.cidade || '').trim(), uf: F.uf || '', ref: (F.ref || '').trim(), pag: F.pag || '', envio: F.envio || '' } };
     const up = {}; up['clientes/' + uid + '/perfil'] = perfil; up['clientes/' + uid + '/pedidos/' + id] = ped;
-    window.SFdb.ref().update(up).then(() => { R.peds.unshift(Object.assign({ id }, ped)); R.prof = perfil; R.dd = dadosOk(); hdr(); rerender(); }).catch(() => { });
+    return window.SFdb.ref().update(up).then(() => { R.peds.unshift(Object.assign({ id }, ped)); R.prof = perfil; R.dd = dadosOk(); hdr(); rerender(); return true; }).catch(() => false);
   }
-  $('#wa').addEventListener('click', salvaPedido);
+  function limpaPedido() {
+    Object.keys(Q).forEach(k => { Q[k] = 0; });
+    F.custom = { tipo: '', desc: '', qtd: 1, argola: '', aceite: false }; F.obs = ''; F.note = ''; F.notes = {};
+    const o = $('#fObs'); if (o) o.value = ''; const n = $('#chavNote'); if (n) n.value = '';
+    $$('[data-vnote]').forEach(t => { t.value = ''; });
+    limpaFotos(); cuLoad(); save(); refresh(); closeCart();
+    toast('Pedido enviado! Ele ficou salvo em Minha conta.');
+  }
+  $('#wa').addEventListener('click', () => {
+    const p = salvaPedido();
+    if (p) Promise.all([p, new Promise(r => setTimeout(r, 900))]).then(([ok]) => { if (ok) limpaPedido(); });
+  });
   $('#copy').addEventListener('click', salvaPedido);
 
   /* ---------- AVALIAÇÕES ---------- */
