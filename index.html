@@ -731,6 +731,17 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
 .adt th{color:#9aa7a0;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
 .admw{overflow-x:auto}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.avprev{width:124px;height:124px;margin:10px auto 14px;border-radius:26px;border:3px solid var(--lc,#ffd23a);background:radial-gradient(circle at 50% 30%,#1b1a10,#0a0a07);padding:10px;box-shadow:0 0 28px -6px var(--lc,#ffd23a)}
+.avprev svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.avgrp{margin:14px 0 0}.avgrp>b{display:block;font:800 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-transform:uppercase;color:#9aa7a0;margin-bottom:8px}
+.chpk{display:flex;flex-wrap:wrap;gap:8px}
+.chpk button{padding:8px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:#0c0c0c;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.chpk button.on{border-color:#ffd23a;background:rgba(255,210,58,.16)}
+.chpk button.lk{opacity:.45;cursor:not-allowed}
+.sw{position:relative;width:36px;height:36px;border-radius:11px;border:2px solid rgba(255,255,255,.25);padding:0;cursor:pointer}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px #ffd23a}
+.sw.lk{cursor:not-allowed}
+.sw.lk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;background:rgba(0,0,0,.6);border-radius:8px}
 /* ampliar foto */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 40px rgba(43,255,107,.3)}
@@ -1815,13 +1826,35 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
 (function () {
   const NIV = [[0, 'Novato', '#9aa7a0'], [1, 'Player 1', '#2BFF6B'], [3, 'Veterano', '#36d6ff'], [6, 'Mestre', '#a66bff'], [10, 'Lendário', '#ffd23a']];
   function nivel(n) { let i = 0; NIV.forEach((x, k) => { if (n >= x[0]) i = k; }); const a = NIV[i], nx = NIV[i + 1]; return { i, nome: a[1], cor: a[2], prox: nx ? nx[1] : null, faltam: nx ? nx[0] - n : 0, pct: nx ? Math.round((n - a[0]) / (nx[0] - a[0]) * 100) : 100 }; }
-  const R = { me: null, prof: null, peds: [], admin: false, mine: null, revs: null, revErr: false, authErr: false, rate: 0, draft: '', del: false, adm: null };
+  const R = { avAll: {}, av: null, avd: null, me: null, prof: null, peds: [], admin: false, mine: null, revs: null, revErr: false, authErr: false, rate: 0, draft: '', del: false, adm: null };
   const cur = () => document.body.dataset.view;
   const okUrl = u => /^https:\/\//.test(u || '') ? u : '';
   const dt = ts => ts ? new Date(ts).toLocaleDateString('pt-BR') : '';
   const mask = n => { const p = String(n || 'Cliente').trim().split(/\s+/).filter(Boolean); return p.length > 1 ? p[0] + ' ' + p[p.length - 1][0].toUpperCase() + '.' : (p[0] || 'Cliente'); };
-  const spr = id => window.SFsprite ? window.SFsprite(id || 'x') : '';
-  const avatar = (id, foto, cor, g) => `<span class="avt${g ? ' g' : ''}" style="--lc:${cor || '#ffd23a'}"><span class="avs">${spr(id)}</span>${okUrl(foto) ? `<img src="${esc(okUrl(foto))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+  /* avatar do cliente (pixel art, libera itens por nível) */
+  const SKIN = ['#ffe0cc', '#ffd7b0', '#f1c27d', '#c68642', '#8d5524'];
+  const HAIR = { m: [['Curto', 0], ['Topete', 0], ['Raspado', 0], ['Moicano', 1], ['Cacheado', 2]], f: [['Longo', 0], ['Chanel', 0], ['Rabo de cavalo', 0], ['Coques', 1], ['Trança', 2]] };
+  const ACC = [['Nenhum', 0], ['Óculos escuros', 0], ['Boné', 1], ['Fone gamer', 2], ['Orelhas de gato', 3], ['Coroa', 4]];
+  const HCOL = [['#2b1b10', 'Preto', 0], ['#6b3f1d', 'Castanho', 0], ['#e8c15a', 'Loiro', 0], ['#c4551d', 'Ruivo', 0], ['#e8e8e8', 'Branco', 0], ['#ff4d8d', 'Rosa', 1], ['#36d6ff', 'Ciano', 2], ['#a66bff', 'Roxo', 3], ['#ffd23a', 'Dourado', 4]];
+  const STY = { m: [{ f: [[4, 2, 6, 2], [4, 4, 1, 1], [9, 4, 1, 1]] }, { f: [[5, 0, 4, 1], [4, 1, 6, 3], [4, 4, 1, 1], [9, 4, 1, 1]] }, { f: [[4, 3, 6, 1]] }, { f: [[6, 0, 2, 4], [4, 3, 6, 1]] }, { f: [[3, 1, 8, 3], [3, 4, 1, 2], [10, 4, 1, 2]] }],
+    f: [{ b: [[3, 2, 8, 9]], f: [[4, 2, 6, 2], [4, 4, 2, 1]] }, { b: [[3, 2, 8, 6]], f: [[4, 2, 6, 2], [4, 4, 2, 1]] }, { b: [[10, 3, 2, 1], [11, 4, 1, 5]], f: [[4, 2, 6, 2], [3, 3, 1, 2], [10, 3, 1, 2]] }, { b: [[3, 0, 3, 3], [8, 0, 3, 3]], f: [[4, 2, 6, 2], [4, 4, 1, 1], [9, 4, 1, 1]] }, { b: [[10, 5, 2, 7]], f: [[4, 2, 6, 2], [3, 3, 1, 4], [10, 3, 1, 4]] }] };
+  function avDefault(id) { let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return { g: h % 2 ? 'm' : 'f', p: (h >> 3) % 5, e: (h >> 6) % 3, c: (h >> 9) % 5, a: 0 }; }
+  function avSvg(cfg, cor) {
+    const c = cfg || {}, g = c.g === 'f' ? 'f' : 'm', sk = SKIN[c.p] || SKIN[1], hc = (HCOL[c.c] || HCOL[0])[0], st = STY[g][c.e] || STY[g][0], ac = cor || '#ffd23a', a = +c.a || 0, P = [];
+    const r = (x, y, w, h, f) => P.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`);
+    (st.b || []).forEach(q => r(q[0], q[1], q[2], q[3], hc));
+    r(2, 10, 10, 4, ac); r(6, 9, 2, 1, sk); r(4, 3, 6, 6, sk); r(3, 5, 1, 2, sk); r(10, 5, 1, 2, sk);
+    r(5, 5, 1, 1, '#111'); r(8, 5, 1, 1, '#111'); r(6, 7, 2, 1, g === 'f' ? '#ff5a8a' : '#8a3f3a');
+    (st.f || []).forEach(q => r(q[0], q[1], q[2], q[3], hc));
+    if (a === 1) { r(4, 5, 6, 1, '#111'); r(5, 5, 1, 1, '#7fd6ff'); r(8, 5, 1, 1, '#7fd6ff'); }
+    else if (a === 2) { r(4, 1, 6, 2, ac); r(3, 3, 8, 1, ac); }
+    else if (a === 3) { r(4, 1, 6, 1, '#222'); r(2, 4, 2, 3, ac); r(10, 4, 2, 3, ac); }
+    else if (a === 4) { r(4, 1, 2, 2, hc); r(8, 1, 2, 2, hc); r(5, 2, 1, 1, '#ff9ab8'); r(8, 2, 1, 1, '#ff9ab8'); }
+    else if (a === 5) { r(4, 1, 6, 2, '#ffd23a'); r(4, 0, 1, 1, '#ffd23a'); r(6, 0, 1, 1, '#ffd23a'); r(9, 0, 1, 1, '#ffd23a'); r(7, 2, 1, 1, '#ff4d8d'); }
+    return `<svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${P.join('')}</svg>`;
+  }
+  const spr = (id, cor) => avSvg((R.avAll && R.avAll[id]) || avDefault(id || 'x'), cor);
+  const avatar = (id, foto, cor, g) => `<span class="avt${g ? ' g' : ''}" style="--lc:${cor || '#ffd23a'}"><span class="avs">${spr(id, cor)}</span></span>`;
   const lvl = (nome, cor) => `<span class="lvl" style="--lc:${cor}">${pixSVG('star', 1, { X: cor, w: '#fff' })} ${esc(nome)}</span>`;
   const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
   const nPed = () => R.peds.length;
@@ -1836,7 +1869,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
   const ab = document.createElement('a'); ab.className = 'acct off'; ab.id = 'acct'; ab.href = '#/conta'; ab.title = 'Minha conta'; ab.setAttribute('aria-label', 'Minha conta'); top.appendChild(ab);
   function hdr() {
     const a = $('#acct'); if (!a) return;
-    if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid)}</span>${okUrl(R.me.foto) ? `<img src="${esc(okUrl(R.me.foto))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}`; a.title = R.me.nome + ' · ' + lv.nome; }
+    if (R.me) { const lv = nivel(nPed()); a.className = 'acct'; a.style.setProperty('--lc', lv.cor); a.innerHTML = `<span class="avs">${spr(R.me.uid, lv.cor)}</span>`; a.title = R.me.nome + ' · ' + lv.nome; }
     else { a.className = 'acct off'; a.style.removeProperty('--lc'); a.innerHTML = `<span class="avs">${spr('visitante')}</span>`; a.title = 'Entrar'; }
     nudge();
   }
@@ -1878,17 +1911,20 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       prefill(); hdr(); rerender();
     }).catch(() => rerender());
     db.ref('avaliacoes/' + uid).once('value').then(sn => { R.mine = sn.val(); if (R.mine && !R.rate) { R.rate = R.mine.nota; R.draft = R.mine.texto || ''; } rerender(); }).catch(() => { });
+    db.ref('avatares/' + uid).once('value').then(sn => { R.av = sn.val(); if (R.av) R.avAll[uid] = R.av; hdr(); rerender(); }).catch(() => { });
     db.ref('clientes').limitToFirst(1).once('value').then(() => { R.admin = true; hdr(); rerender(); }).catch(() => { });
   }
   window.SFauthReady.then(() => {
     window.SFauth.onAuthStateChanged(u => {
       R.me = u ? { uid: u.uid, nome: u.displayName || '', email: u.email || '', foto: u.photoURL || '' } : null;
-      R.prof = null; R.peds = []; R.admin = false; R.mine = null; R.rate = 0; R.draft = ''; R.adm = null;
+      R.prof = null; R.peds = []; R.admin = false; R.mine = null; R.rate = 0; R.draft = ''; R.adm = null; R.av = null; R.avd = null;
       hdr(); rerender(); if (u) loadMe();
     });
     if (window.SFauth.getRedirectResult) window.SFauth.getRedirectResult().catch(() => { });
   }).catch(() => { R.authErr = true; hdr(); rerender(); });
   hdr();
+
+  window.SFready.then(() => { window.SFdb.ref('avatares').on('value', sn => { R.avAll = sn.val() || {}; hdr(); rerender(); }, () => { }); }).catch(() => { });
 
   /* salvar pedido ao enviar */
   function salvaPedido() {
@@ -1940,7 +1976,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const t = ($('#rvTxt').value || '').trim();
     if (R.rate < 1) { toast('Escolha de 1 a 5 estrelas'); return; }
     if (t.length < 5) { toast('Escreva um comentário curto'); return; }
-    const lv = nivel(nPed()), o = { uid: R.me.uid, nome: R.me.nome || 'Cliente', foto: R.me.foto || '', nota: R.rate, texto: t.slice(0, 500), ts: Date.now(), aprovado: false, pedidos: nPed(), nivel: lv.nome, nivelCor: lv.cor };
+    const lv = nivel(nPed()), o = { uid: R.me.uid, nome: R.me.nome || 'Cliente', foto: '', nota: R.rate, texto: t.slice(0, 500), ts: Date.now(), aprovado: false, pedidos: nPed(), nivel: lv.nome, nivelCor: lv.cor };
     window.SFdb.ref('avaliacoes/' + R.me.uid).set(o).then(() => { R.mine = o; R.draft = o.texto; toast('Avaliação enviada! Ela aparece depois da aprovação.'); renderRev(); }).catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
   }
 
@@ -1955,14 +1991,42 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       <div class="xp" style="--lc:${lv.cor}"><i style="width:${lv.pct}%"></i></div>
       <p class="nt" style="margin:0">${n} ${n === 1 ? 'pedido' : 'pedidos'}${lv.prox ? ` · faltam <b>${lv.faltam}</b> para <b>${esc(lv.prox)}</b>` : ' · nível máximo!'}</p>
       <div class="row2"><a class="rvbtn s" href="#/avaliacoes">★ Avaliar</a>${R.admin ? '<a class="rvbtn s g" href="#/admin">Painel do administrador</a>' : ''}<button type="button" class="rvbtn s g" data-sf="logout">Sair</button></div></div>
+      <div class="rvbox" id="avEd">${avEdHTML()}</div>
       <h2>Meus pedidos</h2>${n ? R.peds.map(p => `<details class="pdd"><summary><span>${dt(p.ts)} · ${p.itens || 0} ${p.itens === 1 ? 'item' : 'itens'}</span><span>${brl(p.total || 0)}</span></summary><pre>${esc(p.resumo || '')}</pre></details>`).join('') : '<p class="nt" style="text-align:center">Nenhum pedido salvo ainda. Entre antes de enviar o pedido para ele ficar aqui.</p>'}
       <h2>Meus dados</h2><div class="rvbox">${dados}</div>
       <div class="rvbox"><h3>Privacidade</h3><p class="nt">Seus dados são usados apenas para atender seus pedidos e para o contato da Studio Flex 3D. Você pode apagar tudo a qualquer momento.</p><button type="button" class="rvbtn s r" data-sf="delme">${R.del ? 'Toque de novo para confirmar a exclusão' : 'Excluir meus dados'}</button></div>`;
   }
+  function avEdHTML() {
+    const uid = R.me.uid, lv = nivel(nPed()); if (!R.avd) R.avd = Object.assign({}, R.avAll[uid] || avDefault(uid));
+    const d = R.avd, g = d.g === 'f' ? 'f' : 'm', lk = m => m > lv.i, nm = m => NIV[m][1];
+    const chip = (act, i, lab, on, m) => `<button type="button" data-sf="${act}" data-i="${i}" class="${on ? 'on' : ''}${lk(m) ? ' lk' : ''}">${lk(m) ? '🔒 ' : ''}${esc(lab)}${lk(m) ? ' · ' + esc(nm(m)) : ''}</button>`;
+    const prox = []; HAIR[g].forEach(x => { if (x[1] === lv.i + 1) prox.push(x[0]); }); ACC.forEach(x => { if (x[1] === lv.i + 1) prox.push(x[0]); }); HCOL.forEach(x => { if (x[2] === lv.i + 1) prox.push('cabelo ' + x[1].toLowerCase()); });
+    return `<h3>Meu avatar</h3><div class="avprev" style="--lc:${lv.cor}">${avSvg(d, lv.cor)}</div>
+      <div class="avgrp"><b>Corpo</b><div class="chpk"><button type="button" data-sf="avg" data-i="m" class="${g === 'm' ? 'on' : ''}">Masculino</button><button type="button" data-sf="avg" data-i="f" class="${g === 'f' ? 'on' : ''}">Feminino</button></div></div>
+      <div class="avgrp"><b>Pele</b><div class="chpk">${SKIN.map((c, i) => `<button type="button" class="sw${d.p === i ? ' on' : ''}" data-sf="avp" data-i="${i}" style="background:${c}" aria-label="Pele ${i + 1}"></button>`).join('')}</div></div>
+      <div class="avgrp"><b>Cabelo</b><div class="chpk">${HAIR[g].map((x, i) => chip('ave', i, x[0], d.e === i, x[1])).join('')}</div></div>
+      <div class="avgrp"><b>Cor do cabelo</b><div class="chpk">${HCOL.map((x, i) => `<button type="button" class="sw${d.c === i ? ' on' : ''}${lk(x[2]) ? ' lk' : ''}" data-sf="avc" data-i="${i}" style="background:${x[0]}" aria-label="${esc(x[1])}${lk(x[2]) ? ' (bloqueado)' : ''}" title="${esc(x[1])}${lk(x[2]) ? ' · ' + esc(nm(x[2])) : ''}"></button>`).join('')}</div></div>
+      <div class="avgrp"><b>Acessório</b><div class="chpk">${ACC.map((x, i) => chip('ava', i, x[0], d.a === i, x[1])).join('')}</div></div>
+      <p class="nt">${lv.prox ? `Ao chegar em <b>${esc(lv.prox)}</b> você libera: ${prox.length ? esc(prox.join(', ')) : 'novas opções'}.` : 'Você liberou todas as opções!'}</p>
+      <button type="button" class="rvbtn" data-sf="avsave">Salvar avatar</button>`;
+  }
+  function avPick(a, i) {
+    const lv = nivel(nPed()), d = R.avd; if (!d) return;
+    if (a === 'avg') { d.g = i === 'f' ? 'f' : 'm'; d.e = 0; }
+    else if (a === 'avp') d.p = +i;
+    else if (a === 'ave') { if (HAIR[d.g][+i][1] > lv.i) { toast('Libera no nível ' + NIV[HAIR[d.g][+i][1]][1]); return; } d.e = +i; }
+    else if (a === 'avc') { if (HCOL[+i][2] > lv.i) { toast('Libera no nível ' + NIV[HCOL[+i][2]][1]); return; } d.c = +i; }
+    else if (a === 'ava') { if (ACC[+i][1] > lv.i) { toast('Libera no nível ' + NIV[ACC[+i][1]][1]); return; } d.a = +i; }
+    const e = $('#avEd'); if (e) e.innerHTML = avEdHTML();
+  }
+  function avSave() {
+    const d = Object.assign({}, R.avd), uid = R.me.uid; d.g = d.g === 'f' ? 'f' : 'm';
+    window.SFdb.ref('avatares/' + uid).set(d).then(() => { R.av = d; R.avAll[uid] = d; hdr(); toast('Avatar salvo!'); }).catch(() => toast('Não foi possível salvar agora'));
+  }
   function apagaMe() {
     if (!R.del) { R.del = true; renderAcc(); setTimeout(() => { R.del = false; if (cur() === 'acc') renderAcc(); }, 6000); return; }
     const uid = R.me.uid, db = window.SFdb;
-    Promise.all([db.ref('clientes/' + uid).remove(), db.ref('avaliacoes/' + uid).remove()]).then(() => { R.peds = []; R.prof = null; R.mine = null; R.del = false; hdr(); renderAcc(); toast('Seus dados foram excluídos'); }).catch(() => toast('Não foi possível excluir agora'));
+    Promise.all([db.ref('clientes/' + uid).remove(), db.ref('avaliacoes/' + uid).remove(), db.ref('avatares/' + uid).remove()]).then(() => { R.peds = []; R.prof = null; R.mine = null; R.av = null; R.avd = null; delete R.avAll[uid]; R.del = false; hdr(); renderAcc(); toast('Seus dados foram excluídos'); }).catch(() => toast('Não foi possível excluir agora'));
   }
 
   /* ---------- PAINEL DO ADMINISTRADOR ---------- */
@@ -2008,6 +2072,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const t = e.target.closest('[data-sf]'); if (!t) return; const a = t.dataset.sf;
     if (a === 'login') login(); else if (a === 'logout') logout();
     else if (a === 'rate') { R.rate = +t.dataset.n; $$('#rvStars button').forEach(b => b.classList.toggle('on', +b.dataset.n <= R.rate)); }
+    else if (a === 'avg' || a === 'avp' || a === 'ave' || a === 'avc' || a === 'ava') avPick(a, t.dataset.i); else if (a === 'avsave') avSave();
     else if (a === 'send') enviaRev(); else if (a === 'delme') apagaMe(); else if (a === 'csv') csv();
     else if (a === 'apv' || a === 'unp' || a === 'rdel') admAct(a, t.dataset.k);
   });
