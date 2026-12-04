@@ -1106,7 +1106,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
       <div class="segc" style="--c:#36d6ff"><div class="segi" data-pix="user"></div><div class="sgt"><i class="pix">GOOGLE</i><b>Login sem senha nossa</b><span>Você entra com a sua conta Google. A gente não pede nem guarda a sua senha.</span></div></div>
       <div class="segc" style="--c:#b98bff"><div class="segi" data-pix="card"></div><div class="sgt"><i class="pix">SEM CARTÃO</i><b>Nada de cartão no site</b><span>O site não pede número de cartão. O pagamento, Pix ou cartão, é combinado direto com a gente no atendimento.</span></div></div>
       <div class="segc" style="--c:#ff7ad9"><div class="segi" data-pix="eye"></div><div class="sgt"><i class="pix">SEUS DADOS</i><b>Só você e a equipe veem</b><span>Usamos seus dados apenas para atender o seu pedido, e você apaga tudo quando quiser, em Minha conta.</span></div></div>
-      <div class="segc" style="--c:#ffd23a"><div class="segi" data-pix="star"></div><div class="sgt"><i class="pix">REAIS</i><b>Avaliações de clientes</b><span>Só quem já fez pedido avalia, e a nossa equipe confere cada avaliação antes de aparecer.</span></div></div>
+      <div class="segc" style="--c:#ffd23a"><div class="segi" data-pix="star"></div><div class="sgt"><i class="pix">REAIS</i><b>Avaliações de clientes</b><span>Só quem já fez pedido de produtos avalia, e a nossa equipe confere cada avaliação antes de aparecer.</span></div></div>
       <div class="segc" style="--c:#25D366"><div class="segi" data-pix="chat"></div><div class="sgt"><i class="pix">HUMANO</i><b>Atendimento de verdade</b><span>O pedido vai pronto para o nosso WhatsApp, e também respondemos no Instagram @studioflex3d.</span></div></div>
     </div>
     <div class="segg dois" style="margin-top:12px">
@@ -1159,9 +1159,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
   <section class="cbox"><span class="n">1</span>
     <h3>O que você quer criar?</h3><p class="sub">Escolha o que mais se aproxima. Se for algo diferente, marque "Outra ideia".</p>
     <div class="pag" id="cuTipos" role="radiogroup" aria-label="Tipo de peça"></div>
-    <div class="regra" id="cuRegra"><span class="tx" id="cuTaxa">O orçamento é cobrado por tipo de peça: <b>R$ 10</b> para chaveiro e <b>R$ 15</b> para os demais.</span>
-      <b>Como funciona:</b> se você pagar o orçamento e fechar o serviço, <b>o valor pago é descontado do valor final do projeto</b>. Se você desistir, o valor fica como <b>sinal</b> pelo serviço de criação 3D, levantamento de preços e prazos.
-      <label class="ace" id="cuAceLbl"><input type="checkbox" class="js-ace" id="cuAceite"><span>Li e concordo: se eu fechar o serviço, a taxa de orçamento é descontada do valor final. Se eu desistir, ela fica como sinal pelo serviço de criação 3D, levantamento de preços e prazos.</span></label></div>
+    <div class="regra" id="cuRegra"><span class="tx" id="cuTaxa">O orçamento é <b>grátis</b> e sem compromisso: você conta a ideia e a gente responde pelo WhatsApp com valor e prazo.</span></div>
     <div class="cuarg" id="cuArg" hidden>
       <h4>Chaveiro com ou sem argola? *</h4>
       <div class="pag" id="cuArgOp" role="radiogroup" aria-label="Argola"><label class="op"><input type="radio" name="cuarg" value="Com argola"><span>Com argola</span></label><label class="op"><input type="radio" name="cuarg" value="Sem argola"><span>Sem argola</span></label></div>
@@ -1190,7 +1188,7 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
 
   <div class="cuerr" id="cuErr" role="alert" hidden></div>
   <button type="button" class="go" id="cuGo">Pedir orçamento ▶</button>
-  <p class="aviso">Na próxima tela você preenche seus dados e envia tudo para a gente no WhatsApp. O orçamento é pago antes de começarmos e entra como desconto no valor final se você fechar o serviço.</p>
+  <p class="aviso">Na próxima tela você preenche seus dados e envia tudo para a gente no WhatsApp. O orçamento é grátis e sem compromisso.</p>
   </div>
   <div class="dica pix" aria-hidden="true">★ Studio Flex 3D · feito sob medida ★</div>
   <footer style="text-align:center">Studio Flex 3D · Impressão 3D · Valores sujeitos a alteração</footer>
@@ -1236,7 +1234,6 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
       <div class="r"><span>Produtos no preço normal</span><span id="sFull">R$ 0,00</span></div>
       <div class="r eco" id="sEcoRow"><span>Você economiza</span><span id="sEco">R$ 0,00</span></div>
       <div class="r t"><span>Total dos produtos</span><span id="sTotal">R$ 0,00</span></div>
-      <div class="r t" id="sTaxaRow" hidden><span>Taxa de orçamento</span><span id="sTaxa">R$ 0,00</span></div>
       <div class="r t" id="sPagarRow" hidden><span>Total a pagar agora</span><span id="sPagar">R$ 0,00</span></div>
       <div class="r" id="sFreteRow" hidden><span>Frete estimado (PAC)</span><span id="sFrete">R$ 0,00</span></div>
       <div class="r t" id="sTotalFreteRow" hidden><span>Total estimado com frete</span><span id="sTotalFrete">R$ 0,00</span></div>
@@ -1390,7 +1387,7 @@ F.custom.qtd = Math.max(1, Math.min(9999, F.custom.qtd | 0 || 1)); F.custom.acei
 var FOTOS = []; // fotos de exemplo (só na memória: {file, url})
 function limpaFotos() { FOTOS.forEach(f => URL.revokeObjectURL(f.url)); FOTOS.length = 0; }
 const CHAV_TIPO = 'Chaveiro personalizado';
-function taxaOrc(t) { return t === 'Chaveiro personalizado' ? 10 : 15; }
+function taxaOrc(t) { return 0; }
 function taxaAtual() { return hasCustom() ? taxaOrc(F.custom.tipo) : 0; }
 // 'ate': vale "até N un" (faixas de 1 até N); 'acima': vale "a partir de N un"
 const PRECO_CHAV = { 'Com argola': { modo: 'acima', t: [[50, 6.50], [100, 6.00], [150, 5.50]] }, 'Sem argola': { modo: 'acima', t: [[50, 6.00], [100, 5.50], [150, 5.00]] } };
@@ -1436,9 +1433,8 @@ function faltando() {
     if (v && k === 'name') bad = F.doc !== 'CNPJ' && v.split(/\s+/).length < 2;
     if (bad) out.push({ id, nome: k === 'cpf' && v ? F.doc + ' válido' : k === 'cep' && v ? 'CEP com 8 números' : k === 'name' && v ? 'Nome e sobrenome' : nome });
   });
-  if (hasCustom() && !F.custom.aceite) out.push({ id: 'cuAceiteCart', nome: 'Marcar "Li e concordo" da taxa de orçamento' });
-  if (!F.envio) out.push({ id: 'fEnvio', nome: 'Forma de envio (Sedex, PAC ou Jadlog)' });
-  if (!F.pag) out.push({ id: 'fPag', nome: 'Forma de pagamento' });
+  if (totals().count && !F.envio) out.push({ id: 'fEnvio', nome: 'Forma de envio (Sedex, PAC ou Jadlog)' });
+  if (totals().count && !F.pag) out.push({ id: 'fPag', nome: 'Forma de pagamento' });
   return out;
 }
 const offTag = l => l.off ? `<div class="off5"><b>${Math.round(DESCONTO * 100)}% OFF</b> de <s>R$ ${num(l.origBase)}</s></div>` : '';
@@ -1533,7 +1529,7 @@ function refresh() {
   const cu = hasCustom();
   $('#cartbar').classList.toggle('empty', t.count === 0 && !cu);
   $('#cbCount').textContent = t.count ? `${t.count} ${t.count === 1 ? 'item' : 'itens'} no pedido${cu ? ' + personalizado' : ''}` : cu ? 'Pedido personalizado' : 'Nenhum item ainda';
-  $('#cbTotal').textContent = t.count ? brl(t.total + taxaAtual()) : cu ? 'Orçamento ' + brl(taxaAtual()) : brl(0);
+  $('#cbTotal').textContent = t.count ? brl(t.total + taxaAtual()) : cu ? 'Orçamento grátis' : brl(0);
   $('#cbOpen').textContent = (t.count || cu) ? 'Ver pedido' : 'Como funciona';
   if (!$('#drawer').hidden) renderCart();
   save();
@@ -1576,20 +1572,17 @@ function buildMessage() {
     if (FOTOS.length) out.push('Fotos de exemplo: ' + FOTOS.length + ' (seguem junto com esta mensagem)');
     out.push('Descrição: ' + F.custom.desc.trim());
     out.push('Valor do serviço: a orçar no atendimento');
-    out.push(`*Taxa de orçamento: ${brl(taxaOrc(F.custom.tipo))}*`);
-    out.push('Cliente marcou "Li e concordo" na regra da taxa.');
-    out.push('(se fechar o serviço, a taxa é descontada do valor final; se desistir, fica como sinal pela criação 3D, levantamento de preços e prazos)');
+    out.push('*Orçamento grátis*');
     out.push('');
   }
   if (!g.length) {
     out.push('Frete: a combinar');
     out.push('Envio preferido: ' + (F.envio || 'a combinar'));
-    out.push(`*Total a pagar agora (taxa de orçamento): ${brl(taxaAtual())}*`);
     if (F.obs.trim()) { out.push(''); out.push('Obs.: ' + F.obs.trim()); }
     return out.join('\n');
   }
   out.push(`*Total dos produtos: ${brl(t.total)}*`);
-  if (cu) { out.push('(o serviço personalizado será orçado à parte)'); out.push(`*Total a pagar agora (produtos + taxa de orçamento): ${brl(t.total + taxaAtual())}*`); }
+  if (cu) { out.push('(o serviço personalizado será orçado à parte)');  }
   if (t.full > t.total) out.push(`Economia: ${brl(t.full - t.total)}`);
   const fl = freteLinha(t.total, true);
   out.push(fl || ('Frete: a calcular' + (F.cep.trim() ? '' : ' (envio o CEP em seguida)')));
@@ -1624,9 +1617,9 @@ function renderCart() {
     if (hasCustom()) {
       const em = $('#cartList .empty-msg'); if (em) em.remove();
       $('#cartList').insertAdjacentHTML('beforeend', `<section class="cs m"><h3 class="cst"><i>✦</i>Produto personalizado</h3><div class="cg">
-        <h4><b>Personalizado · ${esc(F.custom.tipo || 'Outra ideia')}</b><span>${brl(taxaOrc(F.custom.tipo))}</span></h4>
+        <h4><b>Personalizado · ${esc(F.custom.tipo || 'Outra ideia')}</b><span>Grátis</span></h4>
         <div class="up">${F.custom.tipo === CHAV_TIPO && F.custom.argola ? esc(F.custom.argola) + ' · ' : ''}${F.custom.qtd} un${precoChav() !== null ? ` · ref. R$ ${num(precoChav())}/un` : ''}</div><div class="cdesc">${esc(F.custom.desc.trim())}</div>
-        <div class="up" style="margin-top:8px;color:#fff">Você vai pagar o valor do orçamento: <b>${brl(taxaOrc(F.custom.tipo))}</b></div>${F.custom.aceite ? '' : `<label class="ace"><input type="checkbox" class="js-ace" id="cuAceiteCart"><span>Li e concordo: se eu fechar o serviço, a taxa de orçamento é descontada do valor final. Se eu desistir, ela fica como sinal pelo serviço de criação 3D, levantamento de preços e prazos.</span></label>`}
+        <div class="up" style="margin-top:8px;color:#fff">Orçamento <b>grátis</b>, sem compromisso.</div>
         <div style="margin-top:8px"><button type="button" class="rm" data-cu="rm">Remover</button><a class="ed" href="#/personalizados" data-cu="ed">Editar</a></div></div></section>`);
     }
   }
@@ -1634,8 +1627,7 @@ function renderCart() {
   $('#cartRest .fr').hidden = !g.length;
   $('#cartRest .sum').hidden = !(g.length || hasCustom());
   ['#sFull', '#sEcoRow', '#sTotal'].forEach(id => { const r = $(id).closest('.r') || $(id); r.hidden = !g.length; });
-  const tx = taxaAtual(); $('#sTaxaRow').hidden = !tx; $('#sTaxa').textContent = brl(tx);
-  $('#sPagarRow').hidden = !tx; $('#sPagar').textContent = brl(t.total + tx);
+  $('#sPagarRow').hidden = true;
   $('#sFull').textContent = brl(t.full); $('#sTotal').textContent = brl(t.total);
   $('#sEco').textContent = brl(t.full - t.total); $('#sEcoRow').hidden = t.full <= t.total;
   let txt, pct;
@@ -1800,7 +1792,7 @@ const FASES = [
   { slug: 'personagens', n: 2, nome: 'Personagens', txt: 'Link, Homem-Aranha, Coyote e mais: figuras colecionáveis impressas em 3D, com 10% OFF.', ico: 'heart', ok: true, cls: 'p', href: '#/personagens', go: 'Ver produtos ▶' },
   { slug: 'chaveiros', n: 3, nome: 'Chaveiros diversos', txt: 'Gato articulado, chapéu do Luffy e mais: chaveiros para levar o seu universo na mochila ou na chave. Com 10% OFF.', ico: 'coin', ok: true, cls: 'c', href: '#/chaveiros', go: 'Ver produtos ▶' },
   { slug: 'suportes', n: 4, nome: 'Suportes de controle e games', txt: 'Suportes de controle com temas de games para deixar o setup organizado e com estilo. Com 10% OFF.', ico: 'pad', ok: true, cls: 'a', href: '#/suportes', go: 'Ver produtos ▶', over: { X: '#9fb6c4' } },
-  { slug: 'personalizados', n: 5, nome: 'Personalizados', txt: 'Chaveiro, troféu ou a ideia que só você tem. Conte o que precisa e peça um orçamento.', ico: 'wrench', ok: true, cls: 'm', href: '#/personalizados', go: 'Faça seu orçamento ▶' },
+  { slug: 'personalizados', n: 5, nome: 'Personalizados', txt: 'Chaveiro, troféu ou a ideia que só você tem. Conte o que precisa e peça um orçamento.', ico: 'wrench', ok: true, cls: 'm', href: '#/personalizados', go: 'Faça seu orçamento grátis ▶' },
   { slug: 'decoracoes', n: 6, nome: 'Decorações e variados', txt: 'Vasos de plantas premium, marcadores de página e mais: peças para decorar e presentear. Com 10% OFF.', ico: 'plant', ok: true, cls: 'd', href: '#/decoracoes', go: 'Ver produtos ▶' }
 ];
 const SECRETA = { slug: 'secreta', n: '???', nome: 'Fase secreta', txt: 'Você achou o segredo! Esta fase ainda está sendo impressa.', ico: 'potion' };
@@ -1842,8 +1834,7 @@ const TIPOS = ['Chaveiro personalizado', 'Troféu / medalha', 'Suporte ou organi
 $('#cuTipos').innerHTML = TIPOS.map(t => `<label class="op"><input type="radio" name="cutipo" value="${t}"><span>${t}</span></label>`).join('');
 function cuTaxaUI() {
   const t = F.custom.tipo;
-  $('#cuTaxa').innerHTML = t ? `Taxa de orçamento (${esc(t)}): <b>R$ ${num(taxaOrc(t))}</b>` : 'O orçamento é cobrado por tipo de peça: <b>R$ 10</b> para chaveiro e <b>R$ 15</b> para os demais.';
-  $('#cuGo').textContent = t ? `Pedir orçamento · R$ ${num(taxaOrc(t))} ▶` : 'Pedir orçamento ▶';
+  $('#cuGo').textContent = 'Pedir orçamento grátis ▶';
 }
 function cuArgUI() {
   cuTaxaUI();
@@ -1853,14 +1844,12 @@ function cuArgUI() {
   $('#cuArgTb').innerHTML = !ch ? '' : c ? `<div class="tb">${c.t.map(([m, v], n) => `<div class="${n === k ? 'on' : ''}"><small>${c.modo === 'ate' ? 'Até' : 'Acima de'} ${m} un</small><b>R$ ${num(v)}</b></div>`).join('')}</div>` : '<p class="nt">Escolha uma opção para ver os preços de atacado.</p>';
 }
 function cuLoad() {
-  cuArgUI(); aceiteSync();
+  cuArgUI();
   $$('input[name=cutipo]').forEach(r => r.checked = F.custom.tipo === r.value);
   if (typeof cuFotos === 'function') cuFotos(); $('#cuDesc').value = F.custom.desc; $('#cuQtd').value = F.custom.qtd; $('#cuCnt').textContent = F.custom.desc.length + ' / 1200';
 }
-function cuSet(k, v) { if (k === 'tipo' && F.custom.tipo !== v) { F.custom.aceite = false; aceiteSync(); } F.custom[k] = v; cuArgUI(); $('#cuCnt').textContent = F.custom.desc.length + ' / 1200'; if (hasCustom()) $('#cuErr').hidden = true; refresh(); }
+function cuSet(k, v) { F.custom[k] = v; cuArgUI(); $('#cuCnt').textContent = F.custom.desc.length + ' / 1200'; if (hasCustom()) $('#cuErr').hidden = true; refresh(); }
 $$('input[name=cutipo]').forEach(r => r.addEventListener('change', () => cuSet('tipo', r.value)));
-function aceiteSync() { $$('.js-ace').forEach(c => { c.checked = !!F.custom.aceite; }); $('#cuRegra').classList.remove('erro'); }
-document.addEventListener('change', e => { if (!e.target.classList.contains('js-ace')) return; F.custom.aceite = e.target.checked; aceiteSync(); if (e.target.checked) $('#cuErr').hidden = true; refresh(); if (tentou) mostrarFalta(); });
 $$('input[name=cuarg]').forEach(r => r.addEventListener('change', () => cuSet('argola', r.value)));
 $('#cuDesc').addEventListener('input', e => cuSet('desc', e.target.value));
 $('#cuQtd').addEventListener('input', e => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); F.custom.qtd = Math.max(1, Math.min(9999, n || 1)); cuArgUI(); refresh(); });
@@ -1872,7 +1861,6 @@ $('#cuGo').addEventListener('click', () => {
   if (!F.custom.tipo) { er.textContent = 'Escolha o que você quer criar (passo 1).'; er.hidden = false; $('#cuTipos').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (F.custom.tipo === CHAV_TIPO && !F.custom.argola) { er.textContent = 'Escolha se o chaveiro é com ou sem argola.'; er.hidden = false; $('#cuArg').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   if (!hasCustom()) { er.textContent = 'Descreva a sua ideia para a gente conseguir orçar (passo 2).'; er.hidden = false; $('#cuDesc').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('#cuDesc').focus({ preventScroll: true }); return; }
-  if (!F.custom.aceite) { er.textContent = 'Marque a caixa "Li e concordo" para continuar.'; er.hidden = false; $('#cuRegra').classList.add('erro'); $('#cuRegra').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   er.hidden = true; openCart();
 });
 // fotos de exemplo (até 10), reduzidas antes de guardar
@@ -2004,7 +1992,7 @@ $('#hero-pers').innerHTML = heroHTML({ t: 'tp', pill: 'Fase 2 · Personagens', l
 $('#hero-chav').innerHTML = heroHTML({ t: 'tc', pill: 'Fase 3 · Chaveiros diversos', l1: 'Seu universo', l2: 'no bolso', tagb: 'Chaveiros impressos em 3D para levar na mochila ou na chave.', tag: 'Escolha o seu, veja a peça de perto e peça quantos quiser.', chips: CHAVS.map(p => ({ l: p.nome, c: p.c, go: p.id })), badge: '10% OFF em todos os chaveiros', press: '▼ escolha seu chaveiro ▼' });
 $('#hero-sup').innerHTML = heroHTML({ t: 'ts', pill: 'Fase 4 · Suportes e games', l1: 'Seu setup em', l2: 'modo jogo', tagb: 'Suportes impressos em 3D para o seu controle.', tag: 'Veja a peça de todos os ângulos, com e sem o controle encaixado, e peça quantas quiser.', chips: SUPS.map(p => ({ l: p.nome, c: p.c, go: p.id })), badge: '10% OFF em todos os suportes', press: '▼ escolha seu suporte ▼' });
 $('#hero-dec').innerHTML = heroHTML({ t: 'td', pill: 'Fase 6 · Decorações e variados', l1: 'Sua casa com', l2: 'mais estilo', tagb: 'Decorações e variados impressos em 3D.', tag: 'Vasos de plantas premium, marcadores de página e muito mais para decorar e presentear.', chips: [{ l: 'Vasos de plantas premium', c: '#2fe3b5', go: 'dec_vaso' }, { l: 'Marcadores de página · em breve', c: '#ffe36b' }], badge: '10% OFF em todas as decorações', press: '▼ escolha o seu ▼' });
-$('#hero-custom').innerHTML = heroHTML({ t: 'tm', pill: 'Fase 5 · Modo criativo', l1: 'Crie o seu', l2: 'item único', tagb: 'Chaveiro, troféu, suporte, peça de cosplay…', tag: 'Conte a ideia e a gente transforma em objeto 3D. Você recebe o orçamento pelo WhatsApp. O orçamento tem uma taxa que vira desconto se você fechar o serviço.', chips: [{ l: 'Chaveiro', c: '#ff5fd2' }, { l: 'Troféu', c: '#ffc233' }, { l: 'Suporte', c: '#36d6ff' }, { l: 'Cosplay', c: '#b98bff' }], badge: 'Taxa do orçamento vira desconto', press: '▼ conte a sua ideia ▼' });
+$('#hero-custom').innerHTML = heroHTML({ t: 'tm', pill: 'Fase 5 · Modo criativo', l1: 'Crie o seu', l2: 'item único', tagb: 'Chaveiro, troféu, suporte, peça de cosplay…', tag: 'Conte a ideia e a gente transforma em objeto 3D. Você recebe o orçamento pelo WhatsApp. O orçamento é grátis e sem compromisso.', chips: [{ l: 'Chaveiro', c: '#ff5fd2' }, { l: 'Troféu', c: '#ffc233' }, { l: 'Suporte', c: '#36d6ff' }, { l: 'Cosplay', c: '#b98bff' }], badge: 'Orçamento grátis', press: '▼ conte a sua ideia ▼' });
 const imgU = p => (typeof IMGS !== 'undefined' && IMGS[p]) || p;
 function persCard(p, i) {
   const l = L.find(x => x.id === p.id), it = l.items[0];
@@ -2220,11 +2208,11 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
   const avatar = (id, foto, cor, g) => `<span class="avt${g ? ' g' : ''}" style="--lc:${cor || '#ffd23a'}"><span class="avs">${spr(id, cor)}</span></span>`;
   const lvl = (nome, cor) => `<span class="lvl" style="--lc:${cor}">${pixSVG('star', 1, { X: cor, w: '#fff' })} ${esc(nome)}</span>`;
   const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
-  const nPed = () => R.peds.length;
+  const nPed = () => R.peds.filter(p => !p.orc).length;
   const rerender = () => { const v = cur(); if (v === 'rev') renderRev(); else if (v === 'acc') renderAcc(); else if (v === 'adm') renderAdm(); };
 
   /* heróis */
-  $('#hero-rev').innerHTML = heroHTML({ t: 'tv', pill: 'Mural · Avaliações', l1: 'Quem pediu,', l2: 'aprovou', tagb: 'Feedbacks de clientes reais.', tag: 'Só quem já fez pedido pode avaliar, e cada avaliação é conferida pela nossa equipe antes de aparecer aqui.', chips: [{ l: 'Clientes reais', c: '#2BFF6B' }, { l: 'Conferidas pela equipe', c: '#36d6ff' }, { l: 'Nível por pedidos', c: '#ffd23a' }], badge: '★ MURAL DE AVALIAÇÕES ★', press: '▼ veja o que dizem ▼' });
+  $('#hero-rev').innerHTML = heroHTML({ t: 'tv', pill: 'Mural · Avaliações', l1: 'Quem pediu,', l2: 'aprovou', tagb: 'Feedbacks de clientes reais.', tag: 'Só quem já fez pedido de produtos pode avaliar (orçamento personalizado não conta), e cada avaliação é conferida pela nossa equipe antes de aparecer aqui.', chips: [{ l: 'Clientes reais', c: '#2BFF6B' }, { l: 'Conferidas pela equipe', c: '#36d6ff' }, { l: 'Nível por pedidos', c: '#ffd23a' }], badge: '★ MURAL DE AVALIAÇÕES ★', press: '▼ veja o que dizem ▼' });
   $('#hero-acc').innerHTML = heroHTML({ t: 'tv', pill: 'Sua conta · Player', l1: 'Seu perfil', l2: 'de jogador', tagb: 'Histórico, nível e avaliações.', tag: 'Entre com o Google para guardar seus dados e pedidos, subir de nível e deixar sua avaliação.', chips: [{ l: 'Seus pedidos', c: '#2BFF6B' }, { l: 'Seu nível', c: '#ffd23a' }, { l: 'Sua avaliação', c: '#ff7ad9' }], badge: '★ ENTRE E SUBA DE NÍVEL ★', press: '▼ sua conta ▼' });
 
   /* cabeçalho: botão da conta */
@@ -2315,7 +2303,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const resumo = buildMessage().slice(0, 3900);
     if (R._ls === resumo && Date.now() - R._lt < 300000) return null; R._ls = resumo; R._lt = Date.now();
     const t = totals(), total = Math.round((t.total + taxaAtual()) * 100) / 100, uid = R.me.uid;
-    const ped = { ts: Date.now(), total, itens: t.count + (hasCustom() ? 1 : 0), resumo, status: 'enviado' };
+    const ped = { ts: Date.now(), total, itens: t.count + (hasCustom() ? 1 : 0), resumo, status: 'enviado' }; if (!t.count) ped.orc = true;
     const id = window.SFdb.ref('clientes/' + uid + '/pedidos').push().key;
     const perfil = { nome: (F.name || '').trim() || R.me.nome || '', email: R.me.email || '', foto: R.me.foto || '', atualizado: Date.now(), dados: { name: (F.name || '').trim(), doc: F.doc || 'CPF', cpf: (F.cpf || '').trim(), cep: (F.cep || '').trim(), rua: (F.rua || '').trim(), numero: (F.numero || '').trim(), bairro: (F.bairro || '').trim(), cidade: (F.cidade || '').trim(), uf: F.uf || '', ref: (F.ref || '').trim(), pag: F.pag || '', envio: F.envio || '' } };
     const up = {}; up['clientes/' + uid + '/perfil'] = perfil; up['clientes/' + uid + '/pedidos/' + id] = ped;
@@ -2376,7 +2364,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     const f = $('#rvForm');
     if (R.authErr) f.innerHTML = '<h3>Avaliar</h3><p>O login não está disponível agora. Tente de novo mais tarde.</p>';
     else if (!R.me) f.innerHTML = loginBox('Para manter o mural confiável, só clientes que já fizeram pedido podem avaliar. Entre com sua conta Google.');
-    else if (!nPed()) f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, nivel(0).cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(nivel(0).nome, nivel(0).cor)}</div></div><p>A avaliação é liberada depois do seu <b>primeiro pedido</b> feito por aqui. Quando você enviar um pedido logado, ele aparece em <a href="#/conta" style="color:#ffd23a">Minha conta</a> e você pode avaliar.</p>`;
+    else if (!nPed()) f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, nivel(0).cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(nivel(0).nome, nivel(0).cor)}</div></div><p>A avaliação é liberada depois do seu <b>primeiro pedido de produtos</b> feito por aqui. Pedidos de orçamento personalizado não liberam avaliação. Quando você enviar um pedido logado, ele aparece em <a href="#/conta" style="color:#ffd23a">Minha conta</a> e você pode avaliar.</p>`;
     else {
       const lv = nivel(nPed()), st = R.mine ? (R.mine.aprovado === true ? '<p class="nt">✔ Sua avaliação está publicada. Se editar, ela volta para aprovação.</p>' : '<p class="nt">⏳ Sua avaliação foi enviada e aguarda a aprovação da equipe.</p>') : '';
       f.innerHTML = `<div class="who">${avatar(R.me.uid, R.me.foto, lv.cor)}<div><b>${esc(mask(R.me.nome))}</b>${lvl(lv.nome, lv.cor)}</div></div>
@@ -2421,7 +2409,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
       <div class="row2"><a class="rvbtn s" href="#/avaliacoes">★ Avaliar</a>${R.admin ? '<a class="rvbtn s g" href="#/admin">Painel do administrador</a>' : ''}<button type="button" class="rvbtn s g" data-sf="logout">Sair</button></div></div>
       <div class="rvbox"><h3>Seu nick</h3><p class="nt">É o nome que aparece nas suas avaliações, junto com seu primeiro nome. De 3 a 20 letras, números, _ . ou -</p><input class="fld" id="acNick" maxlength="20" autocomplete="off" placeholder="Ex.: StarFan_01" value="${esc(nickOf())}"><button type="button" class="rvbtn s" style="margin-top:10px" data-sf="nicksave">Salvar nick</button></div>
       <div class="rvbox" id="avEd">${avEdHTML()}</div>
-      <h2>Meus pedidos</h2>${n ? R.peds.map(p => `<details class="pdd"><summary><span>${dt(p.ts)} · ${p.itens || 0} ${p.itens === 1 ? 'item' : 'itens'}</span><span>${brl(p.total || 0)}</span></summary><pre>${esc(p.resumo || '')}</pre></details>`).join('') : '<p class="nt" style="text-align:center">Nenhum pedido salvo ainda. Entre antes de enviar o pedido para ele ficar aqui.</p>'}
+      <h2>Meus pedidos</h2>${n ? R.peds.map(p => `<details class="pdd"><summary><span>${dt(p.ts)} · ${p.orc ? 'orçamento personalizado' : (p.itens || 0) + (p.itens === 1 ? ' item' : ' itens')}</span><span>${brl(p.total || 0)}</span></summary><pre>${esc(p.resumo || '')}</pre></details>`).join('') : '<p class="nt" style="text-align:center">Nenhum pedido salvo ainda. Entre antes de enviar o pedido para ele ficar aqui.</p>'}
       <h2>Meus dados</h2><div class="rvbox">${dados}</div>
       <div class="rvbox"><h3>Privacidade</h3><p class="nt">Seus dados são usados apenas para atender seus pedidos e para o contato da Studio Flex 3D. Você pode apagar tudo a qualquer momento.</p><button type="button" class="rvbtn s r" data-sf="delme">${R.del ? 'Toque de novo para confirmar a exclusão' : 'Excluir meus dados'}</button></div>`;
   }
@@ -2474,7 +2462,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
     if (!R.adm) { b.innerHTML = '<div class="rvbox"><p>Carregando…</p></div>'; loadAdm(); return; }
     if (R.adm.err) { b.innerHTML = '<div class="rvbox"><p>Não foi possível carregar.</p></div>'; return; }
     const byU = {}; R.adm.cl.forEach(c => byU[c.uid] = c);
-    const info = r => { const c = byU[r.uid]; const n = c ? c.peds.length : 0, tot = c ? c.peds.reduce((a, p) => a + (p.total || 0), 0) : 0; return { n, tot, email: c && c.perfil.email || '' }; };
+    const info = r => { const c = byU[r.uid]; const n = c ? c.peds.filter(p => !p.orc).length : 0, tot = c ? c.peds.reduce((a, p) => a + (p.total || 0), 0) : 0; return { n, tot, email: c && c.perfil.email || '' }; };
     const card = (r, pend) => { const i = info(r); return `<article class="rvc">${avatar(r.uid, r.foto, r.nivelCor)}<div class="bd"><div class="top2"><b>${esc(r.nick || '(sem nick)')}</b><span class="fnm">${esc(r.nome || 'Cliente')}</span>${sobTag(r.sobre)}<span class="stt">${stars(r.nota || 0)}</span></div><small>${esc(i.email)} · ${i.n} ${i.n === 1 ? 'pedido' : 'pedidos'} salvos · ${brl(i.tot)} · ${dt(r.ts)}</small><p>${esc(r.texto || '')}</p><div class="row2">${pend ? `<button class="rvbtn s" data-sf="apv" data-k="${esc(r.k)}">Aprovar</button>` : `<button class="rvbtn s g" data-sf="unp" data-k="${esc(r.k)}">Despublicar</button>`}<button class="rvbtn s r" data-sf="rdel" data-k="${esc(r.k)}">Excluir</button></div></div></article>`; };
     const pend = R.adm.revs.filter(r => r.aprovado !== true), pub = R.adm.revs.filter(r => r.aprovado === true);
     b.innerHTML = `<h2>Avaliações pendentes (${pend.length})</h2><div class="rvlist">${pend.map(r => card(r, true)).join('') || '<p class="nt" style="text-align:center">Nada pendente.</p>'}</div>
@@ -2491,7 +2479,7 @@ const SF_CFG = { apiKey: 'AIzaSyAFYxKV_BcL2K-tvUAetNnTKTGpBtv8B3U', authDomain: 
   }
   function admAct(act, k) {
     const db = window.SFdb, r = R.adm.revs.find(x => x.k === k), done = () => { R.adm = null; renderAdm(); };
-    if (act === 'apv') { const c = R.adm.cl.find(x => x.uid === k), n = c ? c.peds.length : 0, lv = nivel(n); db.ref('avaliacoes/' + k).update({ aprovado: true, pedidos: n, nivel: lv.nome, nivelCor: lv.cor }).then(done).catch(() => toast('Falhou')); }
+    if (act === 'apv') { const c = R.adm.cl.find(x => x.uid === k), n = c ? c.peds.filter(p => !p.orc).length : 0, lv = nivel(n); db.ref('avaliacoes/' + k).update({ aprovado: true, pedidos: n, nivel: lv.nome, nivelCor: lv.cor }).then(done).catch(() => toast('Falhou')); }
     else if (act === 'unp') db.ref('avaliacoes/' + k).update({ aprovado: false }).then(done).catch(() => toast('Falhou'));
     else if (act === 'rdel') db.ref('avaliacoes/' + k).remove().then(done).catch(() => toast('Falhou'));
   }
