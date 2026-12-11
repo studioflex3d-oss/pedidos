@@ -960,11 +960,11 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
   <span class="brand-t" aria-label="Studio Flex 3D"><span class="bt1" aria-hidden="true"><i style="--i:0">S</i><i style="--i:1">T</i><i style="--i:2">U</i><i style="--i:3">D</i><i style="--i:4">I</i><i style="--i:5">O</i><i style="--i:7;margin-left:.45em">F</i><i style="--i:8">L</i><i style="--i:9">E</i><i style="--i:10">X</i></span><span class="bt2" aria-hidden="true">3D</span></span>
   <nav class="nav" aria-label="Seções do catálogo">
     <a href="#/" class="pix" style="color:#2BFF6B">◀ Início</a>
-    <a href="#variados" data-go="variados">Variados</a>
     <a href="#holders" data-go="holders">Holder Chaveiro</a>
     <a href="#especial" data-go="especial">Edição Especial</a>
     <a href="#mascotes" data-go="mascotes">Mascotes</a>
     <a href="#chaveiros" data-go="chaveiros">Chaveiros</a>
+    <a href="#variados" data-go="variados">Variados</a>
     <a href="#infos" data-go="infos">Informações</a>
   </nav>
   <nav class="nav2" aria-label="Fases">
@@ -1004,13 +1004,6 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
     <div class="how"><span><b>1</b> Escolha as quantidades</span><span><b>2</b> Veja o total e o frete</span><span><b>3</b> Envie no WhatsApp</span></div>
   </div>
 
-  <section id="variados">
-    <h2>Produtos <span class="neon">variados</span></h2>
-    <div class="grid" id="g-variados"></div>
-    <div id="b-leques"></div>
-    <div id="b-abridores"></div>
-  </section>
-
   <section id="holders">
     <div class="h2row"><h2>Holder <span class="neon">chaveiro</span></h2><span class="promo"><i>%</i>PROMOÇÃO ATÉ 25 DE DEZEMBRO</span></div>
     <p class="sub">17 modelos. Misture os grupos que quiser: a quantidade soma para o atacado.</p>
@@ -1044,6 +1037,13 @@ body[data-view="home"] .acct,body[data-view="breve"] .acct{position:absolute;rig
       </div>
     </div>
     <div class="two" id="b-chaveiros"></div>
+  </section>
+
+  <section id="variados">
+    <h2>Produtos <span class="neon">variados</span></h2>
+    <div class="grid" id="g-variados"></div>
+    <div id="b-leques"></div>
+    <div id="b-abridores"></div>
   </section>
 
   <section id="infos">
@@ -1345,11 +1345,11 @@ const leques = line('leques', 'Leques K-POP', 34.90, [[2, 29.90]], [
   { id: 'bts', name: 'BTS', img: 'leque_bts.jpg' }, { id: 'skz', name: 'Stray Kids', img: 'leque_skz.jpg' }, { id: 'bp', name: 'Black Pink', img: 'leque_bp.jpg' }]);
 const abridores = line('abridores', 'Abridores de lata', 5.90, [[20, 4.90]], [
   { id: 'arirang', name: 'Arirang', img: 'abridor_arirang.jpg' }, { id: 'kiss', name: 'Kiss', img: 'abridor_kiss.jpg' }, { id: 'bts', name: 'BTS', img: 'abridor_bts.jpg' }]);
-const holders = line('holders', 'Holder Chaveiro', 13.90, [[20, 12.90], [40, 11.90], [60, 10.90], [80, 9.90]], [
+const holders = line('holders', 'Holder Chaveiro', 12.90, [[20, 11.90], [40, 10.90], [60, 9.90], [80, 8.90]], [
   ['babymonster', 'BabyMonster'], ['katseye', 'KATSEYE'], ['katseye_roxo', 'KATSEYE · Roxo'], ['katseye_rosa', 'KATSEYE · Rosa'], ['enhypen', 'ENHYPEN'], ['twice', 'TWICE'], ['bts_worldtour', 'BTS · World Tour'], ['bts_arirang', 'BTS · Arirang'],
   ['ateez', 'ATEEZ'], ['bts_hooligan', 'BTS · Hooligan'], ['blackpink', 'BLACKPINK'], ['cortis', 'CORTIS'], ['illit', 'ILLIT'], ['stray', 'Stray Kids'],
   ['the_rose', 'The Rose'], ['aespa', 'aespa'], ['seventeen', 'SEVENTEEN']].map(([id, name]) => ({ id, name, img: 'h_' + (id === 'stray' ? 'stray' : id) + '.jpg' })));
-const especial = line('especial', 'Holder Chaveiro · Edição Especial', 16.90, [[7, 15.90, '1 de cada'], [14, 14.90, '2 de cada'], [21, 13.90, '3 de cada'], [28, 12.90, '4+ de cada']], [
+const especial = line('especial', 'Holder Chaveiro · Edição Especial', 15.90, [[7, 14.90, '1 de cada'], [14, 13.90, '2 de cada'], [21, 12.90, '3 de cada'], [28, 11.90, '4+ de cada']], [
   ['moldura', 'Moldura'], ['simbionte', 'Simbionte'], ['rj', 'RJ · V1'], ['mang', 'Mang · V1'], ['tata', 'Tata · V1'], ['koya', 'Koya · V1'], ['chimmy', 'Chimmy · V1'], ['shooky', 'Shooky · V1'], ['cooky', 'Cooky · V1'],
   ['rj_v2', 'RJ · V2'], ['mang_v2', 'Mang · V2'], ['tata_v2', 'Tata · V2'], ['koya_v2', 'Koya · V2'], ['chimmy_v2', 'Chimmy · V2'], ['shooky_v2', 'Shooky · V2'], ['cooky_v2', 'Cooky · V2']]
   .map(([id, name]) => ({ id, name, img: 'e_' + id.replace('_v2', '') + (id.endsWith('_v2') ? '_v2' : '') + '.jpg' })));
@@ -1358,10 +1358,10 @@ const MARC = [['gollum', 'Gollum', 'Sméagol'], ['gandalf', 'Gandalf', 'o Cinzen
 const marc = line('marc', 'Marcadores de página · Senhor dos Anéis', 9.00, [], MARC.map(([id, name]) => ({ id, name, img: 'marc_' + id + '.jpg' })), { fase: 'decoracoes' });
 one('dec_marc_col', 'Coleção completa Senhor dos Anéis (12 marcadores)', '', 90.00, [], 'marc_colecao.jpg', { fase: 'decoracoes', nophoto: true });
 const names = (arr) => arr.map(n => ({ id: n.toLowerCase().replace(/[^a-z0-9]+/g, '_'), name: n }));
-const bt21 = line('bt21', 'Holder Chaveiro MASCOTE · BT21', 15.90, [[7, 14.90, '1 de cada'], [14, 13.90, '2 de cada'], [21, 12.90, '3 de cada'], [28, 11.90, '4+ de cada']], names(['Cooky', 'Tata', 'Mang (roxo)', 'Chimmy', 'Koya', 'Shooky', 'RJ', 'Mang (azul)']), { photo: 'm_bt21.jpg', promo: true });
-const skzoo = line('skzoo', 'Holder Chaveiro MASCOTE · SKZOO', 15.90, [[8, 14.90, '1 de cada'], [16, 13.90, '2 de cada'], [24, 12.90, '3 de cada'], [32, 11.90, '4+ de cada']], names(['Jiniret', 'Leebit', 'BbokAri', 'PuppyM', 'Han Quokka', 'Wolf Chan', 'Foxi.Ny', 'Dwaekki']), { photo: 'm_skzoo.jpg', promo: true });
+const bt21 = line('bt21', 'Holder Chaveiro MASCOTE · BT21', 14.90, [[7, 13.90, '1 de cada'], [14, 12.90, '2 de cada'], [21, 11.90, '3 de cada'], [28, 10.90, '4+ de cada']], names(['Cooky', 'Tata', 'Mang (roxo)', 'Chimmy', 'Koya', 'Shooky', 'RJ', 'Mang (azul)']), { photo: 'm_bt21.jpg', promo: true });
+const skzoo = line('skzoo', 'Holder Chaveiro MASCOTE · SKZOO', 14.90, [[8, 13.90, '1 de cada'], [16, 12.90, '2 de cada'], [24, 11.90, '3 de cada'], [32, 10.90, '4+ de cada']], names(['Jiniret', 'Leebit', 'BbokAri', 'PuppyM', 'Han Quokka', 'Wolf Chan', 'Foxi.Ny', 'Dwaekki']), { photo: 'm_skzoo.jpg', promo: true });
 const bonecos = line('bonecos', 'Bonecos 3D · BT21', 14.90, [[7, 13.90, '1 de cada'], [14, 12.90, '2 de cada'], [21, 11.90, '3 de cada'], [28, 10.90, '4+ de cada']], names(['Koya', 'Cooky', 'Chimmy', 'Tata', 'RJ', 'Shooky', 'Mang']), { photo: 'm_bonecos.jpg', promo: true });
-const chCom = one('chav_com', 'Chaveiro com argola', '', 6.50, [[50, 6.00], [100, 5.50], [150, 5.00], [200, 4.50]], null, { nophoto: true });
+const chCom = one('chav_com', 'Chaveiro com argola', '', 3.50, [[50, 3.30], [100, 3.10], [150, 2.90], [200, 2.70]], null, { nophoto: true });
 // Personagens (fase 2): preço de tabela; o desconto geral de 10% é aplicado em line()
 one('pers_siegmeyer', 'Siegmeyer de Catarina (figura 3D)', '', 49.90, [], 'siegmeyer_1.jpg', { fase: 'personagens', nophoto: true });
 one('pers_guts', 'Guts (figura 3D)', '', 39.90, [], 'guts_1.jpg', { fase: 'personagens', nophoto: true });
@@ -1377,7 +1377,7 @@ one('sup_gta', 'Suporte de Controle GTA VI', '', 149.90, [], 'suporte_gta_1.jpg'
 one('cv_gato', 'Gato Articulado (chaveiro)', '', 9.90, [], 'gato_1.jpg', { fase: 'chaveiros', nophoto: true });
 one('cv_chapeu', 'Chapéu do Luffy (chaveiro)', '', 9.90, [], 'chapeu_1.jpg', { fase: 'chaveiros', nophoto: true });
 one('dec_vaso', 'Vaso Premium 15 cm', '', 57.00, [], 'vaso_colecao.jpg', { fase: 'decoracoes', nophoto: true, varia: true, vlab: 'Quais cores você quer?', vtit: 'Cores', vph: 'Ex.: 2 azuis e 1 rosa. Cores: azul, rosa, vermelho, laranja e verde-menta.' });
-const chSem = one('chav_sem', 'Chaveiro sem argola', '', 4.50, [[50, 4.00], [100, 3.50], [150, 3.00], [200, 2.50]], null, { nophoto: true });
+const chSem = one('chav_sem', 'Chaveiro sem argola', '', 3.00, [[50, 2.80], [100, 2.60], [150, 2.40], [200, 2.20]], null, { nophoto: true });
 
 // ---------- estado ----------
 const Q = {}; const F = { name: '', doc: 'CPF', cpf: '', cep: '', rua: '', numero: '', bairro: '', cidade: '', uf: '', ref: '', obs: '', note: '', pag: '', envio: '', notes: {}, custom: { tipo: '', desc: '', qtd: 1, argola: '', aceite: false } };
@@ -1726,7 +1726,7 @@ document.addEventListener('input', e => { const t = e.target; if (t.matches('[da
   if (k === 'cep') { const f = freteInfo(F.cep); if (f && f.uf) { F.uf = f.uf; $('#fUf').value = f.uf; } }
   save(); syncMsg(); if (tentou) mostrarFalta();
 }));
-$('#cbOpen').addEventListener('click', () => { if (totals().count || hasCustom()) openCart(); else { toast('Toque no + dos produtos para começar'); document.getElementById('variados').scrollIntoView({ behavior: 'smooth' }); } });
+$('#cbOpen').addEventListener('click', () => { if (totals().count || hasCustom()) openCart(); else { toast('Toque no + dos produtos para começar'); document.getElementById('holders').scrollIntoView({ behavior: 'smooth' }); } });
 $('#dClose').addEventListener('click', closeCart); $('#shade').addEventListener('click', closeCart);
 let tentou = false;
 function mostrarFalta() {
